@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игровой венчур: обзор сектора 2021–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap&subset=cyrillic">
+<style>
+/* VOICE: formal investment memo, same system as the other Gaming OSINT onepagers.
+   IDEA: a sector file — ledger of headline numbers, tracker comparison, ruled registers of wins, failures, players.
+   PICTURE: two quarterly column charts — value rose in 2026, deal count did not.
+   COLOUR/TYPE: project palette (petrol accent on white), Literata titles + IBM Plex text; chart hue validated.
+   LAYOUT: single reading column, conclusions first, then evidence by question 1–7. */
+:root{
+  --bg:#f7f8fa; --paper:#ffffff; --ink:#1b2230; --muted:#5a6475; --line:#dde1e8;
+  --accent:#1f5f7a; --accent-soft:#e6f1f5; --chart:#13739c; --note:#fbf6e7; --note-line:#e6d8a6;
+  --pos:#1d6b45; --pos-bg:#e5f3ea; --neg:#a3341f; --neg-bg:#f8e7e2; --neu:#5a6475; --neu-bg:#eceff3;
+  --f-display:"Literata", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --paper:#1a1e26; --ink:#e6e8ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#7cc3df; --accent-soft:#1c2a31; --chart:#3b9fcb; --note:#24221a; --note-line:#4d4630;
+  --pos:#7fd3a3; --pos-bg:#183026; --neg:#f0a08e; --neg-bg:#3a201b; --neu:#b4bcc8; --neu-bg:#252a33; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151b; --paper:#1a1e26; --ink:#e6e8ee; --muted:#9aa3b2; --line:#2c323d;
+  --accent:#7cc3df; --accent-soft:#1c2a31; --chart:#3b9fcb; --note:#24221a; --note-line:#4d4630;
+  --pos:#7fd3a3; --pos-bg:#183026; --neg:#f0a08e; --neg-bg:#3a201b; --neu:#b4bcc8; --neu-bg:#252a33; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;overflow-x:clip}
+.wrap{max-width:62rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:40px 64px;display:grid;gap:36px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+header{display:grid;gap:14px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.eyebrow{font-size:13px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:650;font-size:clamp(28px,4.6vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;font-size:15px}
+.caveat{background:var(--note);border-left:3px solid var(--note-line);padding:12px 16px;font-size:14px;margin:0}
+.ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--paper);border-radius:6px;margin:0}
+.ledger div{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:2px;align-content:start}
+.ledger dt{font-size:12px;color:var(--muted)}
+.ledger dd{margin:0;font-family:var(--f-display);font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3}
+.ledger dd small{display:block;font-family:var(--f-body);font-size:12.5px;color:var(--muted);font-weight:400}
+nav.toc{font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+section{display:grid;gap:14px}
+h2{font-family:var(--f-display);font-weight:650;font-size:23px;line-height:1.25;margin:0;text-wrap:balance}
+h3{font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--muted);margin:6px 0 0}
+p{margin:0}
+p,li,.lede,.caveat{text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+td p,td li,th p,.ledger p,.ledger li{text-align:left;hyphens:manual}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+li::marker{color:var(--accent)}
+strong{font-weight:600}
+.src{font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--bg)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{font-weight:500}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap;margin-bottom:4px}
+.pos{color:var(--pos);background:var(--pos-bg)}.neg{color:var(--neg);background:var(--neg-bg)}.neu{color:var(--neu);background:var(--neu-bg)}
+.summary{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:20px 22px;display:grid;gap:12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cols>.card:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){p,li,.lede,.caveat{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:grid;gap:8px;align-content:start}
+.card h3{margin:0}
+/* lifecycle timeline */
+.tl{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 14px;display:grid;gap:10px}
+.tl-track{position:relative;height:34px;margin:56px 4px 64px}
+.tl-seg{position:absolute;top:12px;height:10px;border-radius:2px}
+.tl-seg.inv{background:var(--accent)}
+.tl-seg.hold{background:var(--accent-soft);border:1px solid var(--accent)}
+.tl-seg.ext{background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 12px);border:1px dashed var(--muted)}
+.tl-pin{position:absolute;top:0;width:0;height:34px;border-left:2px solid var(--ink)}
+.tl-pin.now{border-left:2px solid var(--neg)}
+.tl-pin span{position:absolute;left:-60px;width:120px;text-align:center;font-size:12px;line-height:1.3;color:var(--ink)}
+.tl-pin.up span{bottom:40px}.tl-pin.down span{top:40px}
+.tl-pin span.l{left:-6px;text-align:left}.tl-pin span.r{left:-114px;text-align:right}
+.tl-pin.now span{color:var(--neg);font-weight:600}
+.tl-pin .x{font-style:normal}
+.tl-axis{position:relative;height:16px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin:0 4px}
+.tl-axis b{position:absolute;font-weight:400;transform:translateX(-50%)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.tl-legend i{display:inline-block;width:18px;height:9px;margin-right:6px;vertical-align:middle;border-radius:2px}
+@media (max-width:720px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .tl-pin.now span{left:-6px;text-align:left}
+  .tl-pin .x{display:none}
+  .tl-pin span{font-size:11px;width:62px;left:-31px}
+  .tl-pin span.l{left:-4px}.tl-pin span.r{left:-58px}
+  .tl-axis b:nth-child(even){display:none}
+  .ledger dd{font-size:17px}
+  table{font-size:13px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-weight:400;font-size:12px}
+  .stack td:empty{display:none}
+}
+.chart{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px 10px;display:grid;gap:8px;position:relative}
+.chart figcaption{display:grid;gap:2px;font-size:13.5px}
+.chart figcaption span{color:var(--muted);font-size:12px}
+.chart .plot{position:relative;height:230px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--muted);font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.chart .vl{font-size:11.5px;fill:var(--ink);font-weight:600;font-family:var(--f-body)}
+.chart .bar{fill:var(--chart)}
+.chart g.on .bar{opacity:.72}
+.chart .hit{fill:transparent;outline:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.35;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s;z-index:2}
+.tip b{display:block;font-size:13px}
+td.num{white-space:normal}
+details.data summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details.data .tbl{margin-top:8px;max-width:420px}
+table.gloss td:first-child{width:30%;font-weight:600}
+table.gloss td,table.gloss th{padding-top:7px;padding-bottom:7px}
+#glossary h3{margin-top:18px}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <nav aria-label="Навигация" style="font-size:13px"><a href="index.html">← Все обзоры</a></nav>
+  <div class="eyebrow">Обзор сектора · Gamesup42 · 25 ноября 2026, дополнено 4 декабря 2026</div>
+  <h1>Игровой венчур в 2026 году: деньги вернулись, но ушли в ИИ и инструменты, а не в студии</h1>
+  <p class="lede">Обзор частных инвестиций в игровые компании за 2021–2026 годы: объёмы и число сделок по данным четырёх трекеров (InvestGame / Aream &amp; Co., Drake Star, Konvoy, PitchBook), тренды, крупнейшие успехи и провалы, основные инвесторы и самые быстрорастущие компании. Подготовлен для оценки условий запуска нового игрового фонда.</p>
+  <p class="caveat"><strong>Ограничения.</strong> Трекеры по-разному определяют «игровую» компанию и тип сделки, поэтому их цифры различаются в разы и не суммируются. InvestGame считает частные раунды с участием VC, PE и корпоративных инвесторов, Drake Star — все раскрытые private placements, Konvoy — только венчурные раунды по данным CB Insights (публикация отчётов прекращена после Q2 2025), PitchBook включает смежные ИИ-компании (генерация видео, world models). Прошлые кварталы трекеры пересматривают задним числом. Полные отчёты PitchBook закрыты, использованы открытые части и пересказы в прессе. Расчётные величины помечены. Выводы в конце разделов сделаны по приведённым фактам и подписаны как выводы.</p>
+  <p class="caveat"><strong>Как читать цифры.</strong> 1) Объявленная и закрытая сделка — разные даты: покупку EA объявили 29.09.2025, а закрыли 04.08.2026, поэтому Drake Star (объявленные сделки) и InvestGame (закрытые) относят её к разным периодам. 2) Сумма раунда может включать выкуп долей у прежних акционеров (вторичные сделки) и долг — это не новые деньги компании (AppsFlyer, Dream Games). 3) Оценка компании, стоимость компании (EV) и деньги, полученные инвесторами, — разные величины (Loom Games, PrizePicks). 4) Форма D в SEC описывает одну юридическую структуру фонда, а не весь фонд и не его свободный капитал. 5) Доли сегментов (контент, разработка) и доли стадий (ранние, поздние) — разные разрезы рынка: одна ИИ-компания может попасть и в «разработку», и в «ранние стадии»; цифры разных трекеров не складываются. 6) Списки успехов и провалов иллюстративны: они не сопоставлены с общим числом попыток, и вероятность успеха по ним оценить нельзя.</p>
+  <dl class="ledger">
+    <div><dt>Частные инвестиции, 9 мес. 2026</dt><dd>$6,7 млрд<small>346 сделок (InvestGame); за 9 мес. 2025 года — $1,7 млрд и 354 сделки, за весь 2025 год — $2,6 млрд</small></dd></div>
+    <div><dt>Доля ИИ и инструментов, Q3 2026</dt><dd>более 80%<small>частного финансирования (Drake Star)</small></dd></div>
+    <div><dt>Контент-стартапы, Q3 2026</dt><dd>$271 млн<small>минимум с Q4 2017; доля контент-студий в объёме H1 2026 — 12% против 47,3% в 2024 году (PitchBook)</small></dd></div>
+    <div><dt>Pre-seed и seed, Q3 2026</dt><dd>$0,1 млрд<small>−42% г/г; поздние стадии — $2,0 млрд, максимум с Q4 2021</small></dd></div>
+    <div><dt>Seed → Series A</dt><dd>4%<small>игровых стартапов с seed после Q4 2021 подняли Series A к моменту исследования; за два года по когортам с 2018 года — 11,5% (Konvoy)</small></dd></div>
+    <div><dt>Объявленные M&amp;A в 2025 году</dt><dd>$161 млрд<small>рекорд (Drake Star); включая EA — $55 млрд, закрыта 04.08.2026</small></dd></div>
+    <div><dt>Новые игровые фонды, Q2–Q3 2026</dt><dd>≈$2,9 млрд<small>расчётно по Drake Star; Makers Fund IV — $250 млн</small></dd></div>
+    <div><dt>Рынок игр 2025</dt><dd>$201,6 млрд<small>+9,1% (Newzoo); прогноз на 2026 — $213,9 млрд</small></dd></div>
+  </dl>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#key">Ключевые выводы</a><a href="#now">1. Текущее состояние</a><a href="#dynamics">2. Динамика</a><a href="#trends">3. Тренды</a><a href="#wins">4. Успехи</a><a href="#fails">5. Неудачи</a><a href="#players">6. Игроки</a><a href="#fast">7. Динамичные компании</a><a href="#implications">Выводы для нового фонда</a><a href="#recs">Рекомендации: две позиции</a><a href="#glossary">Глоссарий</a>
+  </nav>
+</header>
+
+<section id="key" class="summary">
+  <h2>Ключевые выводы</h2>
+  <ul>
+    <li><strong>Текущее состояние.</strong> В 2026 году объём частных инвестиций вырос: $6,7 млрд за 9 месяцев против $1,7 млрд за тот же период 2025 года и $2,6 млрд за весь 2025 год, при этом число сделок не выросло (InvestGame). Но деньги пришли не в игры: в Q3 2026 более 80% частного финансирования получили ИИ и инструменты (Drake Star), а стартапы, делающие контент, привлекли $271 млн — меньше, чем в любом квартале с конца 2017 года (PitchBook). По PitchBook, в первом полугодии 2026 года на сегмент разработки (world models, голосовой и видео-ИИ) пришлось 46,5% объёма сделок против 35,1% в 2024 году, на контентные студии — 12% против 47,3%; девять из десяти крупнейших раундов получили ИИ-компании.</li>
+    <li><strong>Динамика.</strong> После пика 2021 года ($12,0 млрд по InvestGame) объём упал примерно на 77% к 2023 году (только за 2023 год — на 75%) и три года держался на низком плато: $2,6–5,0 млрд и 400–480 сделок в год. Первое полугодие 2025 года стало минимумом за пять лет. В 2026 году объём вырос за счёт нескольких крупных ИИ- и технологических раундов, а число сделок осталось на прежнем уровне. Для студий восстановления нет, для ИИ и инструментов — рост.</li>
+    <li><strong>Куда движется сектор.</strong> Капитал уходит в ИИ (world models, 3D-генерация), AdTech и «железо». Растут поздние стадии, сжимается seed. Студии всё чаще финансируются без продажи доли: под закупку трафика (UA-финансирование) и под отдельные проекты. После решения суда по делу Epic против Apple в 2025 году растут собственные веб-магазины игр. Выходы идут через стратегов и PE: Savvy (PIF), CVC Capital Partners, Silver Lake. Новые центры — Турция и Ближний Восток. Web3-гейминг практически исчез.</li>
+    <li><strong>Крупные успехи.</strong> Dream Games: в 2025 году объявлена рекапитализация — CVC Capital Partners выкупила доли ранних VC при оценке около $5 млрд, часть сделки профинансирована долгом. Первый фонд Makers Fund, по его данным, распределил инвесторам 3,6x вложенного капитала. Loom Games: seed закрыт в декабре 2025 года, а в феврале 2026 года Scopely согласилась купить контрольную долю при оценке более $1 млрд с выплатами по результатам; доли seed-инвесторов — 5% и 0,05%. Также: продажа игрового бизнеса Niantic за $3,5 млрд, согласованная продажа Moonton более чем за $6 млрд (закрытие на 25.11.2026 не подтверждено), PrizePicks — $1,533 млрд за 62,3%.</li>
+    <li><strong>Крупные неудачи.</strong> Более 90% Web3-игр прекратили работу. Закрылись, свернули проекты или провели массовые сокращения студии с венчурным финансированием от $30 млн до более чем $300 млн: Build A Rocket Boy (MindsEye), ProbablyMonsters, Mountaintop (Spectre Divide), Theorycraft (Supervive), 1047 Games (Splitgate 2, Empulse), Frost Giant (Stormgate), Liquid Swords (Samson). В мобильном сегменте Double Loop Games ($10,5 млн) закрылась до глобального релиза первой игры. NetEase закрыла пять западных студий.</li>
+    <li><strong>Основные игроки.</strong> Профильные фонды: a16z Games ($1,2 млрд в двух фондах), BITKRAFT (Fund III объявлен на $275 млн; по форме D в SEC в его основную структуру к июлю 2026 года продано $64 млн, полный объём фонда по открытым данным не установить), Makers Fund (AUM $1,5 млрд), Griffin Gaming Partners (AUM $1,5 млрд), Play Ventures. Новые лидеры 2025–2026 годов: Arcadia Gaming Partners, General Catalyst, Impact46 и Merak (Ближний Восток). Стратеги: Tencent, Sony, Krafton, Kakao. Консолидаторы: Savvy / Scopely, CVC Capital Partners, консорциум PIF, Silver Lake и Affinity Partners.</li>
+    <li><strong>Самые динамичные компании.</strong> General Intuition: оценка выросла с $2,3 млрд (июнь 2026) до $6,2 млрд (сентябрь). Meshy привлекла около $400 млн при оценке $1,5 млрд, а в сентябре 2026 года сообщила о годовой регулярной выручке (ARR) более $100 млн — в 100 раз больше, чем менее двух лет назад. Tripo AI за 2026 год привлекла около $744 млн, в том числе около $446 млн в сентябре. Среди быстрорастущих также Decart, Nex, турецкая Grand Games ($70 млн, Series B) и платформа веб-магазинов Appcharge (годовой оборот платежей через платформу вырос с $500 млн в июле 2025 года до $1 млрд в марте 2026 года).</li>
+  </ul>
+</section>
+
+
+<section id="now">
+  <h2>1. Текущее состояние (2026 год)</h2>
+  <h3>Объёмы по кварталам</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Квартал 2026</th><th>InvestGame: частные инвестиции</th><th>Drake Star: private placements</th><th>Что двигало объём</th></tr></thead>
+    <tbody>
+      <tr><td>Q1</td><td class="num">$0,8 млрд, 101 сделка</td><td class="num">$785 млн, 106 раундов</td><td>Ранних сделок всего 43, минимум за последние годы (<a href="https://investgame.net/news/pdf/2026-04-07-aream_amp_co_video_game_market_report_q1_2026_wp/">InvestGame Q1</a>). Лидировали AR/XR-устройства: RayNeo — $143 млн, Xreal и Viture — по $100 млн (<a href="https://www.pocketgamer.biz/games-industry-manda-hit-15-month-high-in-q1-2026-with-over-100bn-in-deal-value/">Drake Star Q1</a>)</td></tr>
+      <tr><td>Q2</td><td class="num">$3,1 млрд, 108 сделок</td><td class="num">$2,5 млрд, 96 раундов</td><td>Рост в 6 раз г/г за счёт мега-раундов в AdTech (AppsFlyer, более $1 млрд, значительная часть — выкуп долей у прежних акционеров) и ИИ (General Intuition, Odyssey, Decart) (<a href="https://investgame.net/news/pdf/video-game-market-update-q2-2026/">InvestGame Q2</a>, <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q2%202026.pdf">Drake Star Q2</a>)</td></tr>
+      <tr><td>Q3</td><td class="num">$2,8 млрд, 137 сделок</td><td class="num">$1,6 млрд, 106 раундов</td><td>Поздние стадии — $2,0 млрд, максимум с Q4 2021. VAST, Meshy и General Intuition вместе привлекли $1,2 млрд (<a href="https://investgame.net/news/aream-co-releases-q3-2026-video-game-market-update/">InvestGame Q3</a>). На ИИ и инструменты пришлось $1,31 млрд из $1,62 млрд, около 81% (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star Q3</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Другие трекеры подтверждают направление. Crunchbase насчитал около $2 млрд, вложенных в игровые стартапы с начала 2026 года по сентябрь, — уже больше, чем за весь 2025 год (<a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News, 24.09.2026</a>). PitchBook при широком определении сектора даёт $13,7 млрд в 430 сделках за 9 месяцев; на ранние стадии пришлось 54,5% объёма III квартала против 14,1% в I квартале. Но контентные стартапы получили в Q3 2026 только $270,7 млн, минимум с Q4 2017 года, а объём сделок стадии venture growth упал с $2,3 млрд во II квартале до $269,4 млн в III (<a href="https://fortune.com/2026/10/19/the-biggest-gaming-deals-of-2026-are-really-ai-deals/">Fortune со ссылкой на PitchBook, 19.10.2026</a>). PitchBook прямо пишет, что венчурный капитал в гейминге всё больше уходит в компании, которые строят ИИ, а не игры. Данные PitchBook за первое полугодие и за 9 месяцев взяты из разных выпусков и в квартальный ряд не сводятся. Доли сегментов (контент, разработка) и доли стадий (ранние, поздние) — разные разрезы: ИИ-компания может одновременно относиться к «разработке» и к «ранним стадиям». По данным PitchBook за первое полугодие 2026 года:</p>
+  <ul>
+    <li>сегмент разработки (world models, голосовой и видео-ИИ) получил 46,5% объёма сделок против 35,1% в 2024 году, а традиционные контентные студии — 12% против 47,3%;</li>
+    <li>девять из десяти крупнейших раундов полугодия пришлись на ИИ-компании; во II квартале лидировали Suno ($400 млн, генерация музыки), General Intuition ($320 млн), Odyssey ($310 млн) и Decart ($300 млн);</li>
+    <li>Северная Америка и Азия собрали 91,3% объёма ($3,6 млрд и $2,8 млрд), причём азиатский итог в основном создан одним раундом Rokid на $2 млрд в I квартале. Европа провела 46 сделок, почти как Азия (43), но получила лишь 6% объёма: европейские игровые раунды остаются ранними (<a href="https://pitchbook.com/news/reports/q2-2026-gaming-vc-first-look">PitchBook, Q2 2026 Gaming VC First Look</a>).</li>
+  </ul>
+  <h3>Крупнейшие раунды 2026 года</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Компания</th><th>Сегмент</th><th>Раунд</th><th>Инвесторы (по раскрытию)</th></tr></thead>
+    <tbody>
+      <tr><td>AppsFlyer</td><td>AdTech, атрибуция</td><td class="num">более $1 млрд, Series E, Q2, оценка $2,7 млрд. Сочетание выкупа долей у акционеров и новых стратегических инвестиций; по данным Calcalist, значительная часть — вторичные сделки. На момент объявления сделка ждала одобрения регуляторов</td><td>Moloco, Google, Meta, Unity</td></tr>
+      <tr><td>General Intuition</td><td>ИИ, world models на игровом видео</td><td class="num">$320 млн (оценка $2,3 млрд), Q2; $220 млн (оценка $6,2 млрд), Q3</td><td>Valor Equity Partners, Atreides, Seven Seven Six, Point72, Khosla Ventures, General Catalyst</td></tr>
+      <tr><td>Meshy</td><td>ИИ, генерация 3D</td><td class="num">около $400 млн, Series B (оценка $1,5 млрд), Q3</td><td>IDG Capital, Matrix Partners China, Monolith</td></tr>
+      <tr><td>Tripo AI (VAST)</td><td>ИИ, генерация 3D</td><td class="num">около $200 млн в двух траншах Series A, Q2; $150 млн, Series A3, Q3; около ¥3 млрд (≈ $446 млн), Series B и B+, 09.2026</td><td>Geely Capital, Giant Network, Fosun Capital и др.; раунды B и B+ вёл Matrix Partners China</td></tr>
+      <tr><td>Decart</td><td>ИИ, модели реального времени</td><td class="num">$300 млн, Q2</td><td>—</td></tr>
+      <tr><td>Blacknut</td><td>Облачный гейминг</td><td class="num">до $215 млн, Q3</td><td>Digital Alpha</td></tr>
+      <tr><td>Nex</td><td>Игры с управлением движением</td><td class="num">более $150 млн, Q3</td><td>Baillie Gifford, BAI Capital, NBA, Logitech</td></tr>
+      <tr><td>ModRetro</td><td>«Железо», ретро-консоли</td><td class="num">$145 млн, Q2</td><td>—</td></tr>
+      <tr><td>Grand Games</td><td>Мобильная студия (Турция)</td><td class="num">$70 млн, Series B, Q2</td><td>—</td></tr>
+      <tr><td>Astrocade</td><td>ИИ-платформа пользовательских игр</td><td class="num">$56 млн, Series A и B, Q2</td><td>Sea, Sequoia Capital</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Источники таблицы: Drake Star, отчёты за <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q2%202026.pdf">Q2</a> и <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Q3 2026</a>; <a href="https://www.pocketgamer.biz/general-intuition-raises-220m-at-62bn-valuation/">PocketGamer.biz</a> и <a href="https://techcrunch.com/2026/08/24/valor-point72-back-general-intuition-at-6b-valuation-as-ai-startup-pushes-into-robotics/">TechCrunch</a> о General Intuition; <a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News</a> о Meshy, Decart, Nex и Grand Games. Об AppsFlyer — <a href="https://www.ynetnews.com/business/article/bjf1rhpfmx">Ynet</a>, <a href="https://www.calcalistech.com/ctechnews/article/sk1lop8fzl">Calcalist</a>, <a href="https://axios.com/2026/06/22/appsflyer-billion-moloco-google-meta-unity">Axios</a>; о раундах B и B+ Tripo AI — <a href="https://investgame.net/news/matrix-partners-china-has-led-a-446m-series-b-and-b-into-vast-maker-of-tripo-ai-in-its-fourth-round-of-2026/">InvestGame</a>. Суммы раундов в таблице — заголовочные: они могут включать вторичные сделки. Из десяти крупнейших раундов только Grand Games — классическая игровая студия.</p>
+  <h3>Где сжимается рынок</h3>
+  <ul>
+    <li><strong>Ранние стадии.</strong> В Q1 2026 ранних сделок было 43, минимум за последние годы (<a href="https://investgame.net/news/pdf/2026-04-07-aream_amp_co_video_game_market_report_q1_2026_wp/">InvestGame</a>). Во II квартале pre-seed и seed — $0,1 млрд (−56% г/г) при росте Series A до $0,8 млрд (+530%). В III квартале pre-seed и seed — снова $0,1 млрд (−42%), Series A — $0,3 млрд (+48%) (<a href="https://investgame.net/news/pdf/video-game-market-update-q2-2026/">InvestGame Q2</a>, <a href="https://investgame.net/news/pdf/video-game-market-update-q3-2026/">Q3</a>).</li>
+    <li><strong>Студии.</strong> GamesBeat в разборе отчёта Drake Star за Q2 2026 отмечает, что венчурных инвестиций в игровые студии было относительно мало, а больше денег пошло в ИИ-инструменты и технологии (<a href="https://gamesbeat.com/financing-and-ma-for-games-make-strong-showing-in-q2-2026-drake-star-partners/">GamesBeat</a>).</li>
+    <li><strong>Европа.</strong> За первое полугодие 2026 года европейские игровые компании привлекли €128 млн акционерного капитала в 25 раундах, на 90,6% меньше, чем годом ранее. Из них €91 млн пришлось на Турцию (<a href="https://funding.tech.eu/sectors/gaming/2026/h1">Tech.eu</a>). По PitchBook, на Европу в том же полугодии пришлось 46 сделок и 6% мирового объёма игрового венчура.</li>
+  </ul>
+  <h3>Выходы и рынок капитала</h3>
+  <ul>
+    <li><strong>M&amp;A.</strong> Закрытые сделки по InvestGame: Q1 2026 — $7,7 млрд в 52 сделках, Q2 — $2,3 млрд в 54, Q3 — $57,8 млрд в 54, включая сделку по EA за $55 млрд (объявлена 29.09.2025, закрыта 04.08.2026, <a href="https://www.ea.com/news/ea-announces-completion-of-acquisition">EA</a>). Drake Star считает объявленные сделки: в III квартале — 45 на $2,4 млрд, без EA (<a href="https://www.pocketgamer.biz/gaming-manda-reached-24bn-across-45-deals-in-q3-2026/">PocketGamer.biz</a>). Сделок с получением контроля над контентными компаниями дороже $100 млн с начала 2026 года — 18, почти столько же, сколько за 2023–2025 годы вместе (<a href="https://www.pocketgamer.biz/games-industry-manda-hits-77bn-in-q1-2026-led-by-savvy-games-group">InvestGame Q1</a>, <a href="https://www.pocketgamer.biz/games-industry-manda-reaches-23bn-in-q2-2026/">Q2</a>, <a href="https://investgame.net/news/pdf/video-game-market-update-q3-2026/">Q3</a>).</li>
+    <li><strong>Выходы инвесторов.</strong> По PitchBook, в первом полугодии 2026 года стоимость выходов составила $3,2 млрд. В основном это выкупы, пришедшиеся на I квартал: PrizePicks ($1,5 млрд), Loom Games ($1 млрд) и размещение Virtuix ($686 млн). Во II квартале раскрыт только один выход — покупка Paxie Games за $29,8 млн (<a href="https://pitchbook.com/news/reports/q2-2026-gaming-vc-first-look">PitchBook</a>).</li>
+    <li><strong>IPO.</strong> Liftoff провела IPO на $503 млн (июнь 2026), PlaySimple объявила планы на $350 млн (<a href="https://investgame.net/news/pdf/video-game-market-update-q2-2026/">InvestGame Q2</a>). Coffee Stain вышла на биржу в декабре 2025 года с капитализацией $616 млн (<a href="https://investgame.net/news/pdf/2026-01-13-q4_2025_aream_amp_co_video_game_market_report/">InvestGame Q4 2025</a>). Discord подала конфиденциальную заявку на IPO в январе 2026 года (<a href="https://news.bloomberglaw.com/securities-law/chat-platform-discord-is-said-to-file-confidentially-for-ipo">Bloomberg</a>), но даты размещения в найденных источниках нет.</li>
+    <li><strong>Фон рынка.</strong> Мировой рынок игр в 2025 году впервые превысил $200 млрд — $201,6 млрд (+9,1%). На 2026 год Newzoo прогнозирует $213,9 млрд (+6,1%): мобильные игры — $121,1 млрд (+6,8%, 57% рынка), консоли — $46,9 млрд (+5,1%), PC — $45,9 млрд (+5,3%). Игроков в 2026 году — 3,70 млрд, к 2029 году ожидается 4,07 млрд (<a href="https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/">PocketGamer.biz</a>, <a href="https://gamedev.net/news/5273/">GamesIndustry.biz</a>, <a href="https://www.digitalcitizen.life/global-games-market-could-reach-213-9-billion-in-2026-as-gta-vi-drives-console-spending-2/">Digital Citizen</a>, <a href="https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/">GamesBeat</a>). GTA VI вышла 19.11.2026, предзаказы принесли $1,65 млрд по данным Sensor Tower (<a href="https://www.wdbj7.com/2026/11/19/grand-theft-auto-vi-could-outsell-taylor-swifts-entire-eras-tour-its-first-week-report-says/?outputType=amp">AP / Gray News</a>).</li>
+    <li><strong>Шансы отдельной игры.</strong> Valve сообщила, что в 2025 году более $100 тыс. в Steam заработали 5 863 игры, почти вдвое больше, чем в 2020 году. Но из примерно 20 тыс. игр, вышедших в 2025 году, порог в $100 тыс. валовых продаж (до комиссии магазина и налогов, не доход разработчика) прошли около 1 700 (8,5%), а $500 тыс. — около 600 (3%); в 2024 году — около 1 300 (7%) и 460 (2,5%) из 18,5 тыс. релизов (<a href="https://newsletter.gamediscover.co/p/what-steams-2026-biz-update-tells">GameDiscoverCo</a>). В мобильном сегменте, по данным материала PocketGamer.biz о прогнозе Newzoo, мировые загрузки игр в первом полугодии 2026 года упали на 25% г/г, а средняя стоимость установки выросла на 30%, до $0,56. Это среднемировое значение: для оценки конкретной игры нужны данные по странам, платформам, жанрам и каналам (<a href="https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/">PocketGamer.biz</a>).</li>
+  </ul>
+</section>
+
+
+<section id="dynamics">
+  <h2>2. Динамика за 2021–2026 годы</h2>
+  <h3>Годовые объёмы по трём трекерам</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Год</th><th>InvestGame (VC, PE, корпорации; в скобках — публикация)</th><th>Drake Star (private placements)</th><th>Konvoy (только VC)</th></tr></thead>
+    <tbody>
+      <tr><td>2021</td><td class="num">$12,0 млрд · 560 сделок <small>(отчёт за 2021 год)</small></td><td class="num">около $13 млрд</td><td class="num">$10,0 млрд · 750</td></tr>
+      <tr><td>2022</td><td class="num">$10,7 млрд · 551 <small>(отчёт за 2023 год)</small></td><td class="num">$11,1 млрд · 938</td><td class="num">$6,9 млрд · 826</td></tr>
+      <tr><td>2023</td><td class="num">$2,7 млрд · 403 <small>(отчёт за 2023 год; в отчёте за 2024 год ≈ $2,8 млрд · 415)</small></td><td class="num">≈$3,7 млрд · ≈773 (расчётно)</td><td class="num">$2,3 млрд · 517</td></tr>
+      <tr><td>2024</td><td class="num">$5,0 млрд · 466 <small>(отчёт за 2024 год; в отчёте за 2025 год ≈ $4,8 млрд)</small></td><td class="num">$4,8 млрд · 711</td><td class="num">$2,0 млрд · 446</td></tr>
+      <tr><td>2025</td><td class="num">$2,6 млрд · 450 <small>(отчёт за 2025 год)</small></td><td class="num">$6,2 млрд · 505</td><td class="num">Q1: $373 млн · 77; Q2: $193 млн · 60; далее отчёты не выходили</td></tr>
+      <tr><td>2026, 9 мес.</td><td class="num">$6,7 млрд · 346 <small>(сумма первых квартальных публикаций)</small></td><td class="num">≈$4,9 млрд · 308 (расчётно)</td><td class="num">нет данных</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Источники: InvestGame — отчёты за <a href="https://investgame.net/news/pdf/gaming-deals-activity-report-2021/">2021</a>, <a href="https://gamesbeat.com/games-corporate-and-vc-funding-falls-75-to-2-7b-2023-investgame/">2023 (с данными за 2022)</a>, <a href="https://gamedevreports.substack.com/p/investgame-investment-in-gaming-in">2024</a>, <a href="https://app2top.com/news/in-2025-gaming-companies-made-deals-amounting-to-nearly-80-billion-dollars-according-to-analytics-287045.html">2025</a>, кварталы 2026 года (<a href="https://investgame.net/news/pdf/2026-04-07-aream_amp_co_video_game_market_report_q1_2026_wp/">Q1</a>, <a href="https://investgame.net/news/pdf/video-game-market-update-q2-2026/">Q2</a>, <a href="https://investgame.net/news/aream-co-releases-q3-2026-video-game-market-update/">Q3</a>). Drake Star — <a href="https://www.axios.com/2022/01/12/gaming-2021-record-setting-year-dealmakers">2021</a>, <a href="https://app2top.com/wp-content/uploads/2023/01/Drake-Star-Global-Gaming-Report-2022-FINAL.pdf">2022</a>, <a href="https://gamesbeat.com/gaming-ma-and-financing-deals-grew-39-in-2024-drake-star/">2024</a> (2023 год рассчитан из прироста +30% по объёму и −8% по числу сделок), <a href="https://www.gamesmarket.global/drake-star-2025-was-a-landmark-year-for-gaming-m-a/">2025</a>, число раундов за 2025–2026 годы — из квартального ряда в <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">отчёте за Q3 2026</a>. Konvoy — <a href="https://investgame.net/wp-content/uploads/2025/01/Konvoy-Gaming-Industry-Report-Q4-2024-1.pdf">отчёт за Q4 2024</a> (годовые итоги 2021–2024), <a href="https://www.pocketgamer.biz/global-games-market-set-to-hit-186bn-by-2026">Q1 2025</a> ($373 млн, 77 сделок), <a href="https://www.pocketgamer.biz/global-games-market-to-hit-196-billion-by-2026">Q2 2025</a> ($193 млн, 60 сделок), <a href="https://www.konvoy.vc/reports">список отчётов</a>. Значения InvestGame за 2022–2023 годы — из отчёта за 2023 год, за 2024 год — первая публикация. В отчёте за 2024 год InvestGame пересчитал и 2023 год: рост на 78,5% до $5,0 млрд и на 12,3% до 466 сделок означает около $2,8 млрд и 415 сделок в 2023 году (<a href="https://wnhub.io/news/other/item-46931">WN Hub</a>, <a href="https://gameworldobserver.com/2025/01/27/biggest-gaming-deals-2024-investgame-report">Game World Observer</a>). В отчёте за 2025 год 2024-й пересмотрен (снижение на 45,8% до $2,6 млрд означает около $4,8 млрд). Объём 2024 года включает $1,5 млрд, вложенные Disney в Epic Games. Объём Drake Star за 2025 год включает рекапитализацию Dream Games с участием CVC Capital Partners (около $2,5 млрд долга и капитала).</p>
+  <h3>Поквартально: объём вырос, число сделок — нет</h3>
+  <div class="cols charts">
+    <figure class="chart" id="ch-value" aria-label="Частные инвестиции по кварталам, млрд долларов"><figcaption><strong>Частные инвестиции, $ млрд</strong><span>InvestGame, Q1 2024 — Q3 2026</span></figcaption><div class="plot"></div></figure>
+    <figure class="chart" id="ch-count" aria-label="Число сделок частных инвестиций по кварталам"><figcaption><strong>Число сделок</strong><span>InvestGame, Q1 2024 — Q3 2026</span></figcaption><div class="plot"></div></figure>
+  </div>
+  <details class="data">
+    <summary>Данные графиков таблицей</summary>
+    <div class="tbl"><table>
+      <thead><tr><th>Квартал</th><th>Объём, $ млрд</th><th>Сделок</th></tr></thead>
+      <tbody id="ch-table"><tr><td class="num">Q1’24</td><td class="num">2,4</td><td class="num">134</td></tr><tr><td class="num">Q2’24</td><td class="num">1,0</td><td class="num">141</td></tr><tr><td class="num">Q3’24</td><td class="num">0,7</td><td class="num">125</td></tr><tr><td class="num">Q4’24</td><td class="num">0,7</td><td class="num">97</td></tr><tr><td class="num">Q1’25</td><td class="num">0,5</td><td class="num">123</td></tr><tr><td class="num">Q2’25</td><td class="num">0,5</td><td class="num">110</td></tr><tr><td class="num">Q3’25</td><td class="num">0,7</td><td class="num">121</td></tr><tr><td class="num">Q4’25</td><td class="num">1,1</td><td class="num">105</td></tr><tr><td class="num">Q1’26</td><td class="num">0,8</td><td class="num">102</td></tr><tr><td class="num">Q2’26</td><td class="num">3,1</td><td class="num">108</td></tr><tr><td class="num">Q3’26</td><td class="num">2,8</td><td class="num">137</td></tr></tbody>
+    </table></div>
+  </details>
+  <p class="src">Ряд Q1 2024 — Q2 2026 взят из графика в <a href="https://investgame.net/news/pdf/video-game-market-update-q2-2026/">отчёте InvestGame за Q2 2026</a>, Q3 2026 — из <a href="https://investgame.net/news/aream-co-releases-q3-2026-video-game-market-update/">отчёта за Q3 2026</a>. InvestGame пересматривает прошлые кварталы: например, Q4 2025 в первой публикации — $0,9 млрд и 102 сделки, в обновлённой — $1,1 млрд и 105 сделок. Всплеск Q1 2024 создан вложением Disney в Epic Games на $1,5 млрд. Суммы кварталов этого ряда отличаются от годовых отчётов: за 2025 год — $2,8 млрд и 459 сделок против $2,6 млрд и 450, за 9 месяцев 2026 года — 347 сделок против 346 (Q1 2026 в первой публикации — 101 сделка, в обновлённой — 102).</p>
+  <h3>Как менялся рынок по годам</h3>
+  <ul>
+    <li><strong>2021–2022 — пик.</strong> Около $12 млрд частных инвестиций в 2021 году по InvestGame, $10 млрд венчурных — по Konvoy. В 2022 году Web3-игры привлекли $3,4 млрд только за 9 месяцев (<a href="https://gameworldobserver.com/2022/10/21/games-industry-976-deals-in-2022-total-value-123-billion">Drake Star</a>).</li>
+    <li><strong>2023 — обвал.</strong> Частные инвестиции упали на 75% к 2022 году (от пика 2021 года — примерно на 77%), до $2,7 млрд в 403 сделках (<a href="https://gamesbeat.com/games-corporate-and-vc-funding-falls-75-to-2-7b-2023-investgame/">InvestGame</a>). По PitchBook, в III квартале 2023 года игровой венчур привлёк $857 млн в 113 сделках: −67,5% по объёму и −50,2% по числу сделок г/г (<a href="https://files.pitchbook.com/website/files/pdf/Q3_2023_Gaming_Report_Preview.pdf">PitchBook</a>).</li>
+    <li><strong>2024 — отскок по объёму, но не по сути.</strong> $5,0 млрд по InvestGame, из них $1,5 млрд — вложение Disney в Epic. По Drake Star, другие крупные раунды года — Infinite Reality ($350 млн), Build A Rocket Boy ($110 млн) и Aonic ($105 млн); более 90% раундов пришлись на ранние стадии, по числу сделок лидировали блокчейн (250), платформы и инструменты (133) и мобильные игры (111) (<a href="https://8573936.fs1.hubspotusercontent-na1.net/hubfs/8573936/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%202024.pdf">Drake Star, 2024</a>). Konvoy фиксирует дальнейшее снижение венчурных денег, до $2,0 млрд. Q4 2024 стал худшим кварталом для ранних и растущих стадий за 5 с лишним лет (<a href="https://www.konvoy.vc/reports">Konvoy</a>).</li>
+    <li><strong>2025 — дно.</strong> В первом полугодии частные инвестиции составили $0,8 млрд (−77% г/г) в 177 сделках — минимум за 5 лет (<a href="https://gamedevreports.substack.com/p/aream-and-co-gaming-investment-market">InvestGame / Aream</a>). Во II квартале венчурное финансирование упало до $193 млн (−62% г/г) (<a href="https://www.pocketgamer.biz/global-games-market-to-hit-196-billion-by-2026">Konvoy</a>). PitchBook ожидал по итогам 2025 года самую низкую стоимость выходов за весь период наблюдений. Число VC-инвесторов, вкладывающих в разработчиков контента, упало с 1 129 в 2024 году до 330 за первое полугодие 2025 года (<a href="https://investgame.net/news/pdf/q2-2025-gaming-vc-trends/">PitchBook</a>).</li>
+    <li><strong>2026 — рост по объёму за счёт ИИ.</strong> $6,7 млрд за 9 месяцев при 346 сделках. В сопоставимом квартальном ряду за 9 месяцев 2026 года — $6,7 млрд и 347 сделок против $1,7 млрд и 354 сделок за 9 месяцев 2025 года: объём вырос в 3,9 раза, число сделок снизилось на 2%. Число сделок по кварталам держится в коридоре 100–140, как и в 2024–2025 годах. Рост дали мега-раунды в ИИ, AdTech и «железе».</li>
+  </ul>
+  <p><strong>Вывод.</strong> По объёму денег нисходящий тренд 2022–2025 годов сменился ростом в 2026 году, но рост сосредоточен в нескольких ИИ- и технологических компаниях. По числу сделок с 2023 года плато: 400–480 в год по InvestGame. Для игровых студий и ранних стадий восстановления нет: контентные стартапы получили в Q3 2026 минимум с 2017 года, а pre-seed и seed продолжают падать.</p>
+</section>
+
+
+<section id="trends">
+  <h2>3. Куда движется сектор: основные тренды</h2>
+  <div class="cols">
+    <div class="card"><h3>ИИ забирает большую часть капитала</h3><p>В Q3 2026 более 80% частного финансирования получили ИИ и инструменты (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star</a>). Отдельная ниша — world models, обученные на игровом видео. General Intuition, выделенная из сервиса игровых клипов Medal, за 11 месяцев привлекла $133,7 млн, $320 млн и $220 млн, и её оценка достигла $6,2 млрд (<a href="https://investgame.net/news/general-intuition-raises-220m-at-6-2b-as-game-clips-become-training-data-for-world-model-ai/">InvestGame</a>). Ведут такие раунды фонды-генералисты (Khosla, General Catalyst, Valor, Point72, IDG), а не профильные игровые фонды. По PitchBook, в первом полугодии 2026 года сегмент разработки (world models, голосовой и видео-ИИ) получил 46,5% объёма игрового венчура против 35,1% в 2024 году (<a href="https://pitchbook.com/news/reports/q2-2026-gaming-vc-first-look">PitchBook</a>). Доля ИИ в венчурном финансировании гейминга ещё в 2024 году составляла 10% (<a href="https://investgame.net/wp-content/uploads/2025/01/Konvoy-Gaming-Industry-Report-Q4-2024-1.pdf">Konvoy</a>).</p></div>
+    <div class="card"><h3>Растут поздние стадии, сжимается seed</h3><p>В Q3 2026 поздние раунды достигли $2,0 млрд, максимума с Q4 2021 года, а pre-seed и seed сократились до $0,1 млрд (<a href="https://investgame.net/news/pdf/video-game-market-update-q3-2026/">InvestGame</a>). Перейти из seed в Series A сложно: к моменту исследования Konvoy только 4% игровых стартапов, привлёкших seed после Q4 2021, подняли Series A. У поздних когорт ещё не было времени на следующий раунд, поэтому сопоставимее другой показатель: за весь период с 2018 года в течение двух лет Series A поднимали 11,5% игровых стартапов против 20–30% по рынку в целом (<a href="https://investgame.net/wp-content/uploads/2025/01/Konvoy-Gaming-Industry-Report-Q4-2024-1.pdf">Konvoy</a>).</p></div>
+    <div class="card"><h3>Финансирование без продажи доли</h3><p>Для студий с работающей игрой растёт UA-финансирование: деньги на закупку трафика, которые возвращаются из выручки привлечённых игроков. За 12 месяцев до Q3 2026 InvestGame насчитал 27 таких сделок на $374 млн. Vgames вместе с General Catalyst запустила платформу на $500 млн (<a href="https://www.pocketgamer.biz/vgames-raises-500m-to-launch-growth-financing-platform-for-gaming-companies/">PocketGamer.biz</a>). PvX Partners превысила $750 млн выданных обязательств (<a href="https://www.pocketgamer.biz/pvx-raises-105m-as-user-acquisition-financing-scales/">PocketGamer.biz</a>). Для инди-разработчиков появилось проектное финансирование за долю в выручке игры: так работает фонд Griffin Special Opportunities на $100 млн (<a href="https://www.businesswire.com/news/home/20260506817311/en/">Business Wire</a>). Makers Fund IV тоже будет использовать проектное и маркетинговое финансирование.</p></div>
+    <div class="card"><h3>Прямые продажи игрокам (D2C)</h3><p>После решения суда США по делу Epic против Apple в 2025 году мобильные издатели переводят платежи в собственные веб-магазины. Appcharge в августе 2025 года привлекла $58 млн в раунде Series B под руководством IVP (<a href="https://appcharge.com/blog/announcing-our-58-m-series-b">Appcharge</a>, <a href="https://bitkraft.vc/insights/why-we-invested-in-appcharge">BITKRAFT</a>). Годовой оборот прямых платежей в играх её клиентов вырос с $500 млн (июль 2025 года) до $700 млн (январь 2026 года) и $1 млрд (март 2026 года); это объём транзакций, а не выручка Appcharge (<a href="https://appcharge.com/blog/appcharge-reaches-1-billion-in-annualized-dtc-transaction-volume">Appcharge</a>, <a href="https://gamesbeat.com/appcharge-reaches-1-billion-in-annualized-dtc-transaction-volume/">GamesBeat</a>). Newzoo называет рост D2C-выручки одной из причин, по которым рынок в 2025 году превзошёл прогноз (<a href="https://gamedevreports.substack.com/p/newzoo-gaming-market-surpassed-200">разбор отчёта Newzoo</a>).</p></div>
+    <div class="card"><h3>Консолидация: суверенные фонды и PE</h3><p>Savvy Games (Public Investment Fund Саудовской Аравии) через Scopely купила игровой бизнес Niantic за $3,5 млрд (2025) и согласовала покупку контрольной доли Loom Games при оценке более $1 млрд (2026). Сама Savvy в марте 2026 года договорилась купить Moonton у ByteDance более чем за $6 млрд; 29.10.2026 сделку одобрил регулятор КНР, но на 25.11.2026 закрытие не подтверждено (<a href="https://esportsadvocate.net/2026/11/china-clears-savvy-games-group-moonton-purchase/">Esports Advocate</a>, <a href="https://www.pocketgamer.biz/bytedance-to-sell-moonton-to-savvy-games-group-in-6bn-deal">PocketGamer.biz</a>). Консорциум PIF, Silver Lake и Affinity Partners завершил выкуп EA за $55 млрд: сделку объявили 29.09.2025, закрыли 04.08.2026. Среди сделок PE: CVC Capital Partners в Dream Games и Chess.com, продажа Lingxi Games фонду Trustar более чем за $1,5 млрд (<a href="https://www.pocketgamer.biz/gaming-manda-reached-24bn-across-45-deals-in-q3-2026/">Drake Star</a>). Для венчурных инвесторов это основной канал выхода.</p></div>
+    <div class="card"><h3>География: Турция и Ближний Восток</h3><p>Из €128 млн, привлечённых европейскими игровыми компаниями в первом полугодии 2026 года, €91 млн пришлось на Турцию (<a href="https://funding.tech.eu/sectors/gaming/2026/h1">Tech.eu</a>). Турецкие студии дали самые быстрые выходы последних лет: Dream Games и Loom Games. Ближний Восток — новый источник капитала: Savvy и PIF, seed-фонды Impact46 и Merak входят в число самых активных на ранних стадиях (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star</a>). Рынок Ближнего Востока и Африки в 2025 году рос быстрее всех: +15% (<a href="https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/">Newzoo</a>). Основным рынком венчурных денег остаются США: с 2021 года американские игровые стартапы привлекли в 7,7 раза больше, чем китайские (<a href="https://www.pocketgamer.biz/global-games-market-to-hit-196-billion-by-2026">Konvoy</a>).</p></div>
+    <div class="card"><h3>Стратеги перестраиваются</h3><p>NetEase с конца 2024 года закрыла или перестала финансировать как минимум пять западных студий: Worlds Untold, Jar of Sparks, T-Minus Zero, Fantastic Pixel Castle и Bad Brain (<a href="https://www.pcgamer.com/gaming-industry/netease-closes-a-fifth-western-studio-just-two-years-after-it-was-founded-bad-brain-game-studios-will-shut-down-for-good-next-week">PC Gamer</a>). Одновременно самыми активными стратегическими инвесторами в 2026 году были Tencent, Sony, Kakao и Smilegate (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q2%202026.pdf">Drake Star Q2</a>, <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Q3 2026</a>), в 2025 году — также Krafton (<a href="https://gamesbeat.com/q3-ma-deals-show-financial-recovery-for-games-drake-star-partners/">Drake Star Q3 2025</a>). Tencent вложила в Ubisoft $1,25 млрд (<a href="https://investgame.net/news/pdf/2026-01-13-q4_2025_aream_amp_co_video_game_market_report/">InvestGame</a>).</p></div>
+    <div class="card"><h3>Web3-гейминг практически исчез</h3><p>В 2022 году на игры приходилось 63% венчурных денег в Web3. К 2025 году финансирование студий упало на 93%, более 90% проектов фактически не работают, закрылось более 300 блокчейн-игр (<a href="https://www.coindesk.com/markets/2026/04/23/more-than-90-of-web3-games-failed-after-usd15-billion-boom-as-gamers-never-showed-up-caladan">CoinDesk со ссылкой на Caladan</a>). Закрытия продолжились и в 2026 году (<a href="https://crypto.news/web3-gaming-2026-shutdowns-funding-fun-first-reset/">crypto.news</a>).</p></div>
+    <div class="card"><h3>Пользовательский контент и моды</h3><p>Overwolf (платформа модов CurseForge и игровых серверов) выплатила авторам более $400 млн в 2026 году против $300 млн в 2025-м, всего за время работы — более $1,2 млрд (<a href="https://gamesbeat.com/?p=338461">GamesBeat</a>). У платформы 113 млн активных пользователей в месяц, 178 тыс. авторов и более 1 500 поддерживаемых игр (<a href="https://gamesbeat.com/overwolf-paid-out-300m-to-creators-so-far-this-year/">GamesBeat</a>). Среди венчурных сделок 2026 года в этом направлении — Astrocade, платформа создания игр с помощью ИИ ($56 млн, раздел 7).</p></div>
+  </div>
+</section>
+
+
+<section id="wins">
+  <h2>4. Крупные успехи</h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Компания</th><th>Что произошло</th><th>Кто заработал</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>Dream Games (Турция, Royal Match)</td><td>Рекапитализация, объявлена 01.05.2025, закрытие ожидалось в III квартале 2025 года. CVC Capital Partners выкупила доли ранних VC и стала единственным институциональным акционером, Blackstone и другие дали долг. Всего около $2,5 млрд долга и капитала, оценка около $5 млрд (в 2022 году — $2,75 млрд). Основатели сохранили контроль</td><td>Ранние VC полностью вышли: Index Ventures, Balderton, Makers Fund, IVP (первые из них вошли в 2019 году). Отдельно Makers Fund сообщает, что его Fund I ($180 млн) распределил инвесторам 3,6x вложенного капитала</td><td><a href="https://www.pocketgamer.biz/dream-games-secures-strategic-investment-from-cvc-as-sole-equity-partner">PocketGamer.biz</a>, <a href="https://investgame.net/news/largest-mobile-gaming-round-ever-dream-games-partnering-with-cvc-blackstone/">InvestGame</a>, <a href="https://www.makersfund.com/fund4announcement">Makers Fund</a>, <a href="https://www.cvc.com/media/news/2025/dream-games-announces-strategic-investment-by-cvc-to-support-next-chapter-of-growth-and-continued-global-leadership-in-mobile-games/">CVC Capital Partners</a></td></tr>
+      <tr><td>Loom Games (Турция, Pixel Flow)</td><td>Первая игра вышла в конце 2025 года. Seed на несколько миллионов долларов закрыт в декабре 2025 года, объявлен в январе 2026-го. 19.02.2026 Scopely подписала соглашение о покупке контрольной доли. Условия не раскрыты; структура с выплатами по результатам оценивает студию более чем в $1 млрд, сумма при закрытии неизвестна. В команде около 20 человек</td><td>Основатели (до сделки — по 47,7%). Seed-инвесторы: e2vc — 5%, Arcadia Gaming Partners — 0,05% (по данным bne IntelliNews). Сколько они получили, не раскрыто</td><td><a href="https://www.pocketgamer.biz/loom-games-rapid-rise-to-trkiyes-next-unicorn">PocketGamer.biz</a>, <a href="https://www.bloomberg.com/news/articles/2026-02-19/saudi-owned-scopely-takes-majority-stake-in-turkey-s-loom-games">Bloomberg</a>, <a href="https://www.intellinews.com/loom-games-claims-unicorn-crown-in-record-time-for-turkish-startup-427882/">bne IntelliNews</a>, <a href="https://hollywoodreporter.com/business/business-news/scopely-pixel-flow-studio-deal-istanbul-1236508557">Hollywood Reporter</a></td></tr>
+      <tr><td>Niantic (игровой бизнес)</td><td>03.2025: объявлена продажа Scopely за $3,5 млрд (Pokémon Go, Monster Hunter Now)</td><td>Акционеры Niantic, компании с венчурным финансированием</td><td><a href="https://www.pocketgamer.biz/games-industry-manda-hit-a-record-161bn-in-2025">Drake Star</a></td></tr>
+      <tr><td>Moonton (Mobile Legends)</td><td>03.2026: ByteDance согласовала продажу студии Savvy Games более чем за $6 млрд (в 2021 году купила её примерно за $4 млрд). 29.10.2026 сделку одобрил регулятор КНР; на 25.11.2026 закрытие не подтверждено</td><td>ByteDance (стратегический выход)</td><td><a href="https://www.pocketgamer.biz/bytedance-to-sell-moonton-to-savvy-games-group-in-6bn-deal">PocketGamer.biz</a>, <a href="https://technode.com/2026/11/09/bytedances-sale-of-moonton-to-saudi-arabias-savvy-clears-chinese-antitrust-review/">TechNode</a>, <a href="https://esportsadvocate.net/2026/11/china-clears-savvy-games-group-moonton-purchase/">Esports Advocate</a></td></tr>
+      <tr><td>PrizePicks (фэнтези-спорт)</td><td>01.2026: Allwyn закрыла покупку 62,3%. Оплата при закрытии — $1,533 млрд без выплат по результатам. Стоимость компании (EV) при закрытии — около $2,5 млрд; с выплатами по результатам (earn-out) может вырасти до $4,15 млрд</td><td>Акционеры PrizePicks. PitchBook учитывает сделку как крупнейший выход в «гейминге» первого полугодия 2026 года</td><td><a href="https://www.prizepicks.com/press-news/allwyn-completes-acquisition-of-majority-stake-in-prizepicks">PrizePicks</a>, <a href="https://www.casino.org/news/allwyn-buying-stake-in-prizepicks-valuing-dfs-firm-at-2-5b/">Casino.org</a></td></tr>
+      <tr><td>General Intuition (ИИ)</td><td>Выделена из Medal в 2025 году. Оценка $2,3 млрд в июне 2026 года, $6,2 млрд в сентябре. Ранее, в 2024 году, Medal привлекала деньги при оценке $333 млн</td><td>Пока бумажная доходность: Khosla Ventures, General Catalyst; Makers Fund — seed-инвестор Medal</td><td><a href="https://investgame.net/news/general-intuition-raises-220m-at-6-2b-as-game-clips-become-training-data-for-world-model-ai/">InvestGame</a>, <a href="https://www.gaming.net/makers-fund-closes-250m-fund-iv-lifting-assets-under-management-to-1-5b/">Gaming.net</a></td></tr>
+      <tr><td>Ready Player Me (аватары)</td><td>12.2025: куплена Netflix, сумма не раскрыта. Компания привлекла $72 млн, около 20 сотрудников перешли в Netflix</td><td>a16z, Endeavor, Konvoy, Plural</td><td><a href="https://techcrunch.com/2025/12/19/netflix-acquires-gaming-avatar-maker-ready-player-me/">TechCrunch</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Раскрытая доходность игровых фондов</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Фонд</th><th>Год создания (vintage)</th><th>Net IRR</th><th>DPI</th></tr></thead>
+    <tbody>
+      <tr><td>Makers Fund I ($180 млн)</td><td>—</td><td>не раскрыт</td><td class="num">3,6x вложенного капитала (не DPI, см. ниже)</td></tr>
+      <tr><td>Play Ventures Fund I</td><td>2018</td><td class="num">39,5%</td><td class="num">1,58x</td></tr>
+      <tr><td>Play Ventures Future Fund</td><td>2021</td><td class="num">18,9%</td><td class="num">1,5x</td></tr>
+      <tr><td>Play Ventures Opportunity Fund</td><td>2021</td><td class="num">17,1%</td><td class="num">0,00x</td></tr>
+      <tr><td>Play Ventures Fund II</td><td>2021</td><td class="num">12,8%</td><td class="num">0,04x</td></tr>
+      <tr><td>Play Ventures Fund III</td><td>2023</td><td class="num">12,1%</td><td class="num">0,00x</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Доходность игровых фондов публикуют редко, и это данные самих управляющих без независимой проверки. Makers Fund — по <a href="https://www.makersfund.com/fund4announcement">сообщению о Fund IV</a>: фонд, по его словам, распределил инвесторам 3,6x вложенного капитала; термин DPI и данные о внесённом LP капитале он не приводит, поэтому показатель не равен DPI в строгом смысле. Play Ventures — на I квартал 2026 года (DPI Future Fund — на 07.05.2026), фонды ещё не завершены. Play Ventures сравнивает себя с отчётом Carta за I квартал 2026 года по 2 775 фондам: например, 90-й перцентиль для фондов 2018 года — net IRR 23,5% и DPI 1,12x (<a href="https://www.play.vc/fund-update-q1-2026">play.vc</a>). Выходы Fund I — Reworks (покупатель Playtika), Savage Game Studios (PlayStation), Dataseat (Verve Group); Fund II — Loupedeck (Logitech), Alter (Google), INCRMNTAL. Net IRR Fund I снижается по мере взросления фонда при почти неизменном DPI (1,5x в 2023 году, 1,58x с 2025 года): 66% в 2023 году (<a href="https://www.pocketgamer.biz/play-ventures-fund-i-sees-15x-return-in-less-than-four-years/">PocketGamer.biz</a>), 43,55% на III квартал 2025 года (<a href="https://gamesbeat.com/play-ventures-announces-strong-performance-for-its-game-investments/">GamesBeat</a>), 39,5% на I квартал 2026 года.</p>
+  <h3>Сколько инвестиций фонды держат спустя годы: данные Carta</h3>
+  <p>Carta по фондам из США, которые пользуются её администрированием, показывает, какая часть инвестиций остаётся активной в зависимости от поколения (vintage) и размера фонда. На ноябрь 2026 года фонды 2018 года всё ещё держат <span style="white-space:nowrap">56–67%</span> своих инвестиций, у фондов от $100 млн — 56%. У фондов 2021 года активны <span style="white-space:nowrap">83–88%</span> инвестиций, у фондов 2024–2025 годов — все 100%. В ячейках — медианное число инвестиций и доля активных.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Размер фонда</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr></thead>
+    <tbody>
+      <tr><td>$1–10 млн</td><td class="num">18 · 65%</td><td class="num">17 · 79%</td><td class="num">23 · 77%</td><td class="num">21 · 88%</td><td class="num">16 · 93%</td><td class="num">17 · 96%</td></tr>
+      <tr><td>$10–25 млн</td><td class="num">21 · 66%</td><td class="num">20 · 73%</td><td class="num">24 · 76%</td><td class="num">21 · 87%</td><td class="num">21 · 91%</td><td class="num">18 · 96%</td></tr>
+      <tr><td>$25–100 млн</td><td class="num">24 · 67%</td><td class="num">22 · 70%</td><td class="num">23 · 78%</td><td class="num">25 · 84%</td><td class="num">20 · 90%</td><td class="num">15 · 96%</td></tr>
+      <tr><td>$100 млн и больше</td><td class="num">31 · 56%</td><td class="num">30 · 69%</td><td class="num">30 · 74%</td><td class="num">25 · 83%</td><td class="num">32 · 91%</td><td class="num">17 · 95%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src"><strong>Как читать эти данные.</strong> Источник — график Carta «2018 VC funds still hold 56% to 67% of their portfolio companies» (данные на ноябрь 2026 года), опубликованный в Telegram-канале «Венчур в картинках» 04.12.2026 (<a href="https://t.me/ventureinpics/2212">t.me/ventureinpics</a>). Исходную публикацию Carta с методикой найти не удалось, поэтому не раскрыто, что Carta считает активной инвестицией и является ли доля медианой по фондам или долей от общего числа инвестиций. Carta также не уточняет, входят ли в неактивные только продажи компаний или и их закрытия; во втором случае низкая доля активных не означает возврата денег. «Восемь лет» — возраст фонда, а не срок владения: Carta относит фонд к году его первой инвестиции (<a href="https://carta.com/data/vc-fund-performance-q2-2026-full-report/">методика Carta</a>), а фонды 2018 года вложили в первый год 23% капитала и во второй — ещё 27% (<a href="https://carta.com/uk/en/data/vc-fund-deployment-q2-2024/">Carta</a>), поэтому заметная часть их инвестиций моложе восьми лет. Выборка — фонды США, около 89% из них меньше $100 млн; это не игровые фонды. Для сравнения: из 4 369 стартапов 2018 года на Carta примерно через шесть лет 61,9% закрылись, 5,5% были куплены, 32,2% продолжали работать (<a href="https://carta.com/data/linkedin-2018-startups-six-year-outcomes/">Carta</a>). Доля активных инвестиций в портфелях фондов заметно выше; без методики нельзя сказать, объясняется ли это лучшей выживаемостью компаний с поддержкой фондов или отложенными списаниями. Вывод о медленной ликвидности подтверждают другие данные Carta: медианный DPI фондов 2018 года — 0,15x, 2017 года — 0,37x на II квартал 2026 года (<a href="https://carta.com/data/vc-fund-performance-q2-2026-full-report/">Carta</a>); из фондов 2011–2014 годов, то есть старше 10 лет, вернули LP вложенный капитал (1x DPI) лишь около половины (<a href="https://carta.com/data/linkedin-vc-fund-dpi-how-long-lps-wait/">Carta</a>).</p>
+  <p class="src"><strong>Сопоставление с The Games Fund.</strong> Первые инвестиции TGF Fund I сделаны в 2021 году, размер фонда по разным источникам — $50–67 млн, поэтому ближайшая ячейка — фонды 2021 года на $25–100 млн: 25 инвестиций, 84% активны. У TGF, по PitchBook, 20 активных компаний и 4 записи о закрытии, то есть около 83% активных; если считать закрытой только подтверждённую Purple Games — около 96% (<a href="https://pitchbook.com/profiles/investor/464372-20">PitchBook</a>; подробнее — в обзоре The Games Fund). Сопоставление приблизительное: PitchBook учитывает все инвестиции TGF без разбивки по фондам, вход в компании растянут на 2021–2024 годы, записи о закрытии KEK Entertainment и Dark Passenger не подтверждены, а запись о Zakazane противоречит более поздним новостям. Отсутствие подтверждённых выходов у TGF само по себе соответствует норме для фондов этого поколения.</p>
+</section>
+
+<section id="fails">
+  <h2>5. Крупные неудачи</h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Компания / сегмент</th><th>Сколько привлекли</th><th>Что произошло</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>Web3-гейминг</td><td>Около $15 млрд за бум</td><td>Более 90% проектов фактически мертвы, токены упали примерно на 95% от пиков, закрылось более 300 игр. В 2025 году закрылись Ember Sword, Nyan Heroes, Deadrop, Pirate Nation, в 2026-м — студия Proof of Play (Pirate Nation)</td><td><a href="https://www.coindesk.com/markets/2026/04/23/more-than-90-of-web3-games-failed-after-usd15-billion-boom-as-gamers-never-showed-up-caladan">CoinDesk</a>, <a href="https://decrypt.co/350319/gg-story-year-2025-crypto-gaming-collapses">Decrypt</a>, <a href="https://crypto.news/web3-gaming-2026-shutdowns-funding-fun-first-reset/">crypto.news</a></td></tr>
+      <tr><td>Build A Rocket Boy (MindsEye)</td><td>Более $300 млн, в том числе $110 млн в начале 2024 года (раунд вела RedBird Capital Partners)</td><td>MindsEye вышла 10.06.2025 и получила 43 балла на Metacritic — худший результат среди игр 2025 года на тот момент. Через две недели начались сокращения: первая волна летом 2025 года — около 300 человек, новые — в марте, мае и сентябре 2026 года</td><td><a href="https://gameworldobserver.com/2025/01/27/biggest-gaming-deals-2024-investgame-report">Game World Observer</a>,<a href="https://www.techradar.com/gaming/build-a-rocket-boy-confirms-it-has-begun-the-redundancy-process-following-mindseyes-disastrous-launch">TechRadar</a>, <a href="https://insider-gaming.com/?p=126453">Insider Gaming</a>, <a href="https://gamesbeat.com/?p=334875">GamesBeat</a>, <a href="https://frvr.com/blog/news/mindseye-developer-build-a-rocket-boy-hit-with-more-redundancies-as-workers-face-the-very-end/">FRVR</a></td></tr>
+      <tr><td>ProbablyMonsters</td><td>$200 млн Series A (2021) и $50 млн (2022)</td><td>Студию Firewalk продали Sony в 04.2023 (сумма не раскрыта); её игра Concord провалилась, и Sony закрыла студию в 10.2024. Сама ProbablyMonsters отменила проект команды Battle Barge и уволила около 50 человек (по словам одного из уволенных, это третий отменённый нераскрытый проект), сокращения были также в 2023 и 2025 годах</td><td><a href="https://www.geekwire.com/2023/seattle-area-game-studio-collective-probablymonsters-lays-off-employees/">GeekWire</a>, <a href="https://www.gamedeveloper.com/business/developer-probablymonsters-lays-off-battle-barge-staff-after-project-cancellation?cb=00000004">Game Developer</a>, <a href="https://www.geekwire.com/2024/sony-shutting-down-seattle-area-game-developer-firewalk-studios/">GeekWire</a>, <a href="https://gameranx.com/updates/id/527517/article/concords-original-parent-company-probablymonsters-starts-layoffs-again-in-2025/">Gameranx</a></td></tr>
+      <tr><td>1047 Games (Splitgate)</td><td>Более $100 млн в 2021 году при оценке $1,5 млрд</td><td>07.2025: Splitgate 2 через полтора месяца после релиза вернули в бету, последовали увольнения. В 2026 году поддержка Empulse и Splitgate: Arena Reloaded прекращена, всего три волны сокращений</td><td><a href="https://www.gamedeveloper.com/business/report-splitgate-dev-1047-games-lays-off-staff">Game Developer</a>, <a href="https://www.pcgamer.com/games/fps/empulse-and-splitgate-arena-reloaded-are-officially-over-as-1047-games-says-its-probably-done-making-arena-shooters/">PC Gamer</a></td></tr>
+      <tr><td>Theorycraft Games (Supervive)</td><td>$87,5 млн</td><td>Версия 1.0 вышла в 07.2025, в 02.2026 поддержка прекращена: игроки не удерживались. Студия продолжает работу над новым проектом</td><td><a href="https://gamesbeat.com/theorycraft-is-ending-live-service-for-supervive-game/">GamesBeat</a></td></tr>
+      <tr><td>Mountaintop Studios (Spectre Divide)</td><td>$30 млн в 01.2024 (среди инвесторов — a16z Games); по данным прессы, всего более $60 млн</td><td>03.2025: игру закрыли через полгода после релиза, студия закрылась — «out of funding»</td><td><a href="https://kotaku.com/spectre-divide-shroud-refunds-season-1-shutting-down-1851769661">Kotaku</a>, <a href="https://game8.co/articles/latest/spectre-divide-the-fps-shroud-supported-shuts-down-after-6-months-since-launch">Game8</a>, <a href="https://gamesradar.com/games/fps/despite-more-than-usd60-million-in-investments-shroud-backed-fps-spectre-divide-and-its-dev-are-shutting-down-after-the-first-season-failed-to-cover-day-to-day-costs">GamesRadar</a></td></tr>
+      <tr><td>Frost Giant Studios (Stormgate)</td><td>$35 млн от частных инвесторов, плюс $2,8 млн на Kickstarter и $1,2 млн краудинвестиций; seed вёл BITKRAFT</td><td>На релизе версии 1.0 (08.2025) одновременно играли менее 1 000 человек — 20% от пика раннего доступа. В 2026 году игра лишилась онлайн-режимов</td><td><a href="https://www.pcgamer.com/games/rts/stormgate-the-starcraft-like-rts-that-launched-last-summer-is-losing-online-multiplayer-support-because-its-server-partner-was-bought-by-an-ai-company">PC Gamer</a>, <a href="https://wnhub.io/news/hr/item-48604">WN Hub</a></td></tr>
+      <tr><td>Double Loop Games (мобильные игры)</td><td>Более $10,5 млн в 2020–2021 годах: seed вели LVP и 1Up Ventures, в Series A вошли Hiro Capital, Garena и Riot Games</td><td>01.2024: студия закрылась до глобального релиза первой игры, сославшись на «очень враждебную» среду для финансирования и маркетинга мобильных игр. Большая часть команды перешла в Scopely (GSN Games)</td><td><a href="https://gamedeveloper.com/business/double-loop-games-is-closing-its-doors-after-four-years">Game Developer</a>, <a href="https://www.pocketgamer.biz/scopely-snaps-up-double-loop-staff-as-studio-closes-after-first-soft-launch/">PocketGamer.biz</a>, <a href="https://www.pocketgamer.biz/industry/double-loop-games">PocketGamer.biz</a></td></tr>
+      <tr><td>Liquid Swords (Samson)</td><td>Финансирование NetEase (сумма не раскрыта)</td><td>Игра вышла в 04.2026. 12.10.2026 суд Стокгольма объявил студию банкротом, около 30 сотрудников не получали зарплату с августа</td><td><a href="https://kotaku.com/samson-developer-and-publisher-liquid-swords-goes-bankrupt-6-months-after-release-2000747049">Kotaku</a>, <a href="https://gagadget.com/en/730531-samson-studio-liquid-swords-goes-bankrupt-six-months-after-launch/">Gagadget</a></td></tr>
+      <tr><td>Западные студии NetEase</td><td>Финансирование NetEase</td><td>С ноября 2024 года закрыты или лишились финансирования Worlds Untold, Jar of Sparks, T-Minus Zero, Fantastic Pixel Castle, Bad Brain</td><td><a href="https://www.pcgamer.com/gaming-industry/netease-closes-a-fifth-western-studio-just-two-years-after-it-was-founded-bad-brain-game-studios-will-shut-down-for-good-next-week">PC Gamer</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Размер убытка инвесторов ни в одном случае не раскрыт: без данных о структуре капитала и выплатах при продаже активов его не оценить. Например, ProbablyMonsters до сокращений продала студию Firewalk Sony, поэтому вложенные в неё деньги нельзя считать полностью потерянными. Выборка иллюстративная: она показывает типы рисков, но не позволяет оценить частоту провалов.</p>
+  <p><strong>Что общего у этих примеров.</strong> Большинство крупных провалов — дорогие PC- и консольные live-service-шутеры, стратегии и игры с открытым миром от команд ветеранов AAA, профинансированные на пике 2021–2022 годов или вскоре после него. Они не удержали игроков после запуска. Для рынка в целом показателен разрыв между seed и Series A: к моменту исследования Konvoy только 4% игровых стартапов с seed-раундом после Q4 2021 подняли следующий раунд; у поздних когорт ещё не было на это времени, а за два года по когортам с 2018 года показатель — 11,5% (<a href="https://investgame.net/wp-content/uploads/2025/01/Konvoy-Gaming-Industry-Report-Q4-2024-1.pdf">Konvoy</a>).</p>
+</section>
+
+
+<section id="players">
+  <h2>6. Основные игроки</h2>
+  <h3>Профильные игровые фонды</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Фонд</th><th>Капитал</th><th>Фокус</th><th>Активность и результаты</th></tr></thead>
+    <tbody>
+      <tr><td>a16z Games (Andreessen Horowitz)</td><td class="num">Games Fund One — $600 млн (2022), Games Fund Two — $600 млн (2024)</td><td>Ранние стадии; акселератор speedrun (до $1 млн на стартап); ИИ в играх</td><td>№1 по числу сделок за 12 месяцев к Q2 2025 — 20 (<a href="https://gamedevreports.substack.com/p/aream-and-co-gaming-investment-market">InvestGame / Aream</a>); лидер 2024 года по числу ранних сделок (<a href="https://gamedevreports.substack.com/p/investgame-investment-in-gaming-in">InvestGame</a>). Фонды: <a href="https://a16z.com/games-fund-one-building-the-future-of-games/">a16z</a>, <a href="https://www.pocketgamer.biz/a16z-doubles-gaming-investment-with-600m-fund-as-part-of-72b-fundraise">PocketGamer.biz</a></td></tr>
+      <tr><td>BITKRAFT Ventures</td><td class="num">Fund III объявлен в 04.2024 как фонд на $275 млн; AUM, по заявлению компании, — более $1 млрд. В форме ADV в SEC (03.2026) — шесть фондов и регуляторный AUM $874,4 млн. По форме D/A от 09.07.2026 в BITKRAFT Ventures Fund III, L.P. продано $64,35 млн из $275 млн, 48 инвесторов (в 03.2025 — $43,05 млн); по ADV у этой структуры $41,7 млн активов и 38 инвесторов. Других структур Fund III в ADV нет, но фидерные фонды там не показываются. Общий объём обязательств по Fund III, финальное закрытие и свободный капитал по этим формам установить нельзя</td><td>Seed и Series A: студии, платформы, технологии</td><td>Самый активный в 2023 году — 18 сделок на $290,7 млн (<a href="https://wnhub.io/news/other/item-42923">InvestGame</a>); 19 сделок и $123 млн за 12 месяцев к Q2 2025; в числе лидеров среди крупных фондов в 2026 году (<a href="https://gamedevreports.substack.com/p/aream-and-co-gaming-investment-market-92e">InvestGame Q1</a>, <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q2%202026.pdf">Drake Star Q2</a>). Фонд: <a href="https://techcrunch.com/2024/04/04/bitkraft-raises-275m-for-games-production/">TechCrunch</a>, <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=1964761&amp;type=D&amp;dateb=&amp;owner=include&amp;count=40">SEC EDGAR</a>, <a href="https://www.formds.com/investment-advisers/bitkraft-ventures-management-llc">formds.com (данные ADV)</a></td></tr>
+      <tr><td>Makers Fund</td><td class="num">Fund IV — $250 млн (08.2026), вдвое меньше Fund III ($500 млн, 2022); AUM $1,5 млрд</td><td>Все стадии; игры и consumer; доли, проектное и маркетинговое финансирование</td><td>Fund I ($180 млн), по данным фонда, распределил инвесторам 3,6x вложенного капитала; Makers — seed-инвестор Dream Games, вышедший из неё в 2025 году. Не менее 10 раундов в 2026 году (<a href="https://www.makersfund.com/fund4announcement">Makers Fund</a>, <a href="https://www.gaming.net/makers-fund-closes-250m-fund-iv-lifting-assets-under-management-to-1-5b/">Gaming.net</a>, <a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News</a>)</td></tr>
+      <tr><td>Griffin Gaming Partners</td><td class="num">AUM $1,5 млрд; Fund II — $750 млн (03.2022, <a href="https://griffingp.com/griffin-fund-ii-announcement/">Griffin</a>); Special Opportunities Fund — $100 млн (05.2026)</td><td>Все стадии; проектное финансирование инди-игр за долю в выручке</td><td>В тройке по числу сделок за 12 месяцев к Q1 2026 — вместе с Arcadia и BITKRAFT (<a href="https://gamedevreports.substack.com/p/aream-and-co-gaming-investment-market-92e">InvestGame</a>). Фонд проектного финансирования возглавил CEO Hooded Horse (<a href="https://www.businesswire.com/news/home/20260506817311/en/">Business Wire</a>)</td></tr>
+      <tr><td>Play Ventures</td><td class="num">Fund III — $140 млн</td><td>Seed и Series A, в основном мобильные игры и сервисы</td><td>Fund I: DPI 1,58x, net IRR 39,5%; Future Fund: DPI 1,5x, net IRR 18,9% (на I квартал 2026 года, данные фонда, раздел 4) (<a href="https://www.play.vc/fund-update-q1-2026">play.vc</a>). В числе лидеров среди крупных фондов за 12 месяцев к Q2 2026 (<a href="https://gamesbeat.com/financing-and-ma-for-games-make-strong-showing-in-q2-2026-drake-star-partners/">Drake Star</a>). Фонд III: <a href="https://www.play.vc/news">play.vc</a></td></tr>
+      <tr><td>Arcadia Gaming Partners</td><td class="num">Около $100 млн (2025), один управляющий партнёр</td><td>Только мобильные игры, в основном Турция</td><td>Участвовал в seed-раунде Loom Games (доля 0,05% по данным bne IntelliNews), которую через два месяца после закрытия seed Scopely оценила более чем в $1 млрд. №1 в Европе по числу сделок в первом полугодии 2026 года (<a href="https://funding.tech.eu/sectors/gaming/2026/h1">Tech.eu</a>). Вместе с Makers Fund запустил UA-фонд AMF Capital (<a href="https://www.pocketgamer.biz/akin-babayigit-and-makers-fund-launch-amf-capital-with-28m-ua-financing-for-bear-hug/">PocketGamer.biz</a>). Фонд: <a href="https://www.pocketgamer.biz/ex-tripledot-president-forms-arcadia-gaming-advisors-with-100m-fund-for-mobile-game-companies">PocketGamer.biz</a></td></tr>
+      <tr><td>Konvoy Ventures</td><td class="num">AUM $260 млн; инвестирует из Fund III на $150 млн (07.2022)</td><td>Pre-seed, seed и Series A: платформы и технологии для игр</td><td>Более 40 компаний в портфеле, команда 8 человек (<a href="https://www.konvoy.vc/press-kit">Konvoy</a>, <a href="https://konvoy.vc/blogs/konvoy-fund-iii-announcement">Konvoy Fund III</a>). Выпускал квартальные отчёты по игровому венчуру, последний — за Q2 2025. В портфеле был Ready Player Me (раздел 4)</td></tr>
+      <tr><td>vgames</td><td class="num">Около $500 млн в управлении; платформа финансирования роста на $500 млн (07.2026)</td><td>Многостадийный; UA-финансирование без продажи доли, вместе с General Catalyst</td><td>Более 50 компаний в портфеле с 2020 года (<a href="https://www.pocketgamer.biz/vgames-raises-500m-to-launch-growth-financing-platform-for-gaming-companies/">PocketGamer.biz</a>, <a href="https://calcalistech.com/ctechnews/article/rkgqz8fvze">Calcalist</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h3>Генералисты в игровых сделках</h3><ul>
+      <li>General Catalyst — в числе лидеров среди крупных фондов за 12 месяцев к Q2 и Q3 2026 года (Drake Star). Участвовал в seed-раунде General Intuition, через Customer Value Fund даёт UA-финансирование вместе с vgames.</li>
+      <li>В мега-раундах ИИ: Khosla, Valor, Point72, Seven Seven Six (General Intuition), IDG и Matrix China (Meshy), Baillie Gifford (Nex).</li>
+      <li>IVP вела раунд Appcharge и участвовала в Dream Games.</li>
+    </ul></div>
+    <div class="card"><h3>Самые активные на ранних стадиях</h3><ul>
+      <li>2023: BITKRAFT, Sisu Game Ventures (16 сделок), a16z (12) (<a href="https://wnhub.io/news/other/item-42923">InvestGame</a>).</li>
+      <li>2024: a16z Games, BITKRAFT, The Games Fund; в Series A — GEM Capital, BITKRAFT, a16z, vgames (<a href="https://gamedevreports.substack.com/p/investgame-investment-in-gaming-in">InvestGame</a>).</li>
+      <li>12 месяцев к Q2 2025: a16z Games (20), BITKRAFT (19), Laton Ventures (11).</li>
+      <li>2026: Impact46, Merak, ForsVC, SISU (seed, Drake Star); в Европе — Arcadia, APY Ventures, e2vc, Laton (<a href="https://funding.tech.eu/sectors/gaming/2026/h1">Tech.eu</a>).</li>
+    </ul></div>
+    <div class="card"><h3>Стратеги</h3><ul>
+      <li>2026: Tencent, Sony и Smilegate (Q2), Sony и Kakao (12 месяцев к Q3) (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star</a>).</li>
+      <li>2025: Krafton, Tencent и Samsung (Q1), Tencent, Krafton и Smilegate (Q3) (<a href="https://gamesbeat.com/q3-ma-deals-show-financial-recovery-for-games-drake-star-partners/">Drake Star</a>).</li>
+      <li>NetEase сворачивает западные инвестиции (раздел 5).</li>
+    </ul></div>
+    <div class="card"><h3>Консолидаторы и PE</h3><ul>
+      <li>Savvy Games / Scopely (PIF): Niantic Games ($3,5 млрд), Moonton ($6 млрд+, закрытие на 25.11.2026 не подтверждено), Loom (оценка $1 млрд+); PIF — в консорциуме, купившем EA за $55 млрд (закрыто 04.08.2026).</li>
+      <li>CVC Capital Partners (Dream Games, Chess.com), Blackstone (долг для Dream Games), Trustar (Lingxi Games, $1,5 млрд+), Digital Alpha (Blacknut, до $215 млн).</li>
+      <li>Drake Star ожидает больше сделок с участием CVC Capital Partners, EQT, Haveli, MEP Capital, Shamrock, Blackstone и TPG (<a href="https://gamesbeat.com/?p=329212">GamesBeat</a>). Shamrock собрал Content Fund 3 на $813 млн для медиа, игр и экономики авторов (Drake Star Q2 2026).</li>
+    </ul></div>
+  </div>
+  <p class="src">Сбор новых фондов: во II квартале 2026 года объявлено более 10 игровых фондов на сумму свыше $2 млрд, в III — восемь фондов на $883 млн (<a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q2%202026.pdf">Drake Star Q2</a>, <a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Q3</a>). Для сравнения: в 2024 году игровые инвесторы собрали более $1,8 млрд, включая a16z ($600 млн), BITKRAFT ($275 млн), Big Time и Beam Ventures (по $150 млн), vgames ($142 млн) и Play Ventures ($140 млн) (<a href="https://8573936.fs1.hubspotusercontent-na1.net/hubfs/8573936/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%202024.pdf">Drake Star, 2024</a>). Сумма BITKRAFT — заявленный размер фонда; по форме D в его основную структуру к июлю 2026 года продано $64,35 млн, полный объём фонда по открытым данным установить нельзя. Венчурный фандрайзинг в США в целом в 2025 году опустился до минимума с 2019 года — $66,1 млрд, 537 новых фондов, минимум за десятилетие (<a href="https://gamesbeat.com/global-vc-deals-grew-in-2025-thanks-to-ai-investments-pitchbook-first-look/">PitchBook / NVCA</a>).</p>
+</section>
+
+<section id="fast">
+  <h2>7. Наиболее динамично развивающиеся компании</h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Компания</th><th>Что делает</th><th>Показатели роста</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>General Intuition (США)</td><td>Модели мира и агенты, обученные на игровом видео Medal</td><td>Seed $133,7 млн (10.2025) → $320 млн при оценке $2,3 млрд (06.2026) → $220 млн при оценке $6,2 млрд (09.2026). Medal, по данным компании, загружает до 3 млрд видео в год</td><td><a href="https://www.pocketgamer.biz/general-intuition-raises-220m-at-62bn-valuation/">PocketGamer.biz</a>, <a href="https://investgame.net/news/general-intuition-raises-220m-at-6-2b-as-game-clips-become-training-data-for-world-model-ai/">InvestGame</a></td></tr>
+      <tr><td>Meshy (США)</td><td>ИИ-генерация 3D-моделей</td><td>Около $400 млн, Series B (07.2026), оценка $1,5 млрд — крупнейший раунд 2026 года среди игровых стартапов по классификации Crunchbase. ARR, по данным компании: около $1 млн менее чем за два года до 09.2026, $15 млн в 11.2025, $30 млн в 03.2026, более $100 млн в 09.2026. Более 15 млн зарегистрированных пользователей, более 3 000 компаний и учебных заведений, более 100 млн созданных моделей</td><td><a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News</a>, <a href="https://www.prnewswire.com/news-releases/meshy-surpasses-100-million-in-annual-recurring-revenue-growing-100x-in-under-two-years-302894078.html">PR Newswire</a>, <a href="https://dealroom.co/news/158079-meshy-hits-100m-arr-first-ai-3d-firm-to-reach-milestone/">Dealroom</a>, <a href="https://t.cj.sina.com.cn/articles/view/2833534593/va8e44e8102001es3o">Sina</a></td></tr>
+      <tr><td>Tripo AI (VAST, Китай)</td><td>ИИ-генерация 3D</td><td>$50 млн Series A (03.2026), около $200 млн в двух дополнительных траншах (до 06.2026), $150 млн Series A3 (07.2026), около ¥3 млрд (≈ $446 млн) Series B и B+ во главе с Matrix Partners China (09.2026). Всего за 2026 год около $744 млн</td><td><a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star</a>, <a href="https://investgame.net/news/matrix-partners-china-has-led-a-446m-series-b-and-b-into-vast-maker-of-tripo-ai-in-its-fourth-round-of-2026/">InvestGame</a>, <a href="https://www.voxelmatters.com/tripo-ai-raises-3-billion-yuan-in-series-b-and-series-b-funding/">VoxelMatters</a></td></tr>
+      <tr><td>Decart (Израиль)</td><td>Платформа для обучения ИИ-моделей</td><td>$300 млн (Q2 2026)</td><td><a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News</a></td></tr>
+      <tr><td>Nex</td><td>Семейные игры с управлением движением</td><td>$150 млн+ (Q3 2026): Baillie Gifford, BAI Capital, NBA, Logitech</td><td><a href="https://www.drakestar.com/hubfs/Research/GAMING/Drake%20Star%20Global%20Gaming%20Report%20Q3%202026.pdf">Drake Star</a></td></tr>
+      <tr><td>Grand Games (Турция)</td><td>Мобильные игры</td><td>$70 млн (€59 млн), Series B (05.2026) — крупнейший раунд европейской игровой компании в первом полугодии</td><td><a href="https://funding.tech.eu/sectors/gaming/2026/h1">Tech.eu</a>, <a href="https://news.crunchbase.com/venture/2026-global-gaming-startup-funding-up-ai-meshy-decart/">Crunchbase News</a></td></tr>
+      <tr><td>Loom Games (Турция)</td><td>Мобильная головоломка Pixel Flow</td><td>Seed закрыт в 12.2025; в 02.2026 Scopely согласилась купить контрольную долю при оценке более $1 млрд, с выплатами по результатам. Pixel Flow сыграли более 10 млн человек</td><td><a href="https://www.pocketgamer.biz/loom-games-rapid-rise-to-trkiyes-next-unicorn">PocketGamer.biz</a>, <a href="https://hollywoodreporter.com/business/business-news/scopely-pixel-flow-studio-deal-istanbul-1236508557">Hollywood Reporter</a></td></tr>
+      <tr><td>Appcharge (Израиль)</td><td>Веб-магазины и прямые платежи для мобильных игр</td><td>Series B $58 млн (08.2025). Годовой оборот платежей в играх клиентов: $500 млн (07.2025) → $700 млн (01.2026) → $1 млрд (03.2026), более 150 игр; штат к 03.2026 вырос более чем вдвое, до 141 человека. Цель компании — $10 млрд оборота за два года. Выручку Appcharge не раскрывает</td><td><a href="https://appcharge.com/blog/announcing-our-58-m-series-b">Appcharge</a>, <a href="https://appcharge.com/blog/appcharge-reaches-1-billion-in-annualized-dtc-transaction-volume">Appcharge</a>, <a href="https://gamesbeat.com/appcharge-reaches-1-billion-in-annualized-dtc-transaction-volume/">GamesBeat</a>, <a href="https://www.pocketgamer.biz/appcharge-launches-mcp-server-to-power-ai-driven-mobile-game-dtc-onboarding/">PocketGamer.biz</a></td></tr>
+      <tr><td>PvX Partners (Сингапур)</td><td>UA-финансирование мобильных игр и приложений</td><td>Выданные обязательства выросли с $250 млн (10.2025) до более чем $750 млн (04.2026); Series A $10,5 млн</td><td><a href="https://www.pocketgamer.biz/pvx-raises-105m-as-user-acquisition-financing-scales/">PocketGamer.biz</a></td></tr>
+      <tr><td>Astrocade (США)</td><td>Платформа, где пользователи создают игры с помощью ИИ</td><td>$56 млн в раундах Series A (Sea) и Series B (Sequoia), 05.2026. Около 5 млн активных пользователей в месяц, 140 млн игровых сессий в месяц, более 75 тыс. игр через 8 месяцев после запуска</td><td><a href="https://fortune.com/2026/05/05/astrocade-raises-56-million-series-b-sequoia-video-games-platform-ali-amir-sadeghian/">Fortune</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Критерии отбора: крупнейшие раунды 2026 года с ростом оценки или ключевых метрик. Данные о выручке этих компаний не раскрыты, кроме ARR Meshy (по данным компании, без аудита), транзакционного оборота Appcharge и обязательств PvX Partners.</p>
+</section>
+
+<section id="implications" class="summary">
+  <h2>Что это значит для запуска нового игрового фонда</h2>
+  <p class="src">Выводы сделаны по фактам из разделов выше; новых данных здесь нет.</p>
+  <ul>
+    <li><strong>Венчурные деньги для студий — на минимуме, а конкуренция за них низкая.</strong> Контентные стартапы получают меньше всего с 2017 года; в первом полугодии 2025 года в разработчиков контента вкладывали 330 VC против 1 129 за весь 2024 год. Это и риск (меньше соинвесторов в следующих раундах: к моменту исследования Konvoy Series A подняли лишь 4% компаний с seed после Q4 2021, за два года по когортам с 2018 года — 11,5%), и окно для фонда с резервами на поддержку портфеля.</li>
+    <li><strong>Классическая модель «доля за чек» дополняется долговыми инструментами.</strong> Makers Fund IV, Griffin SOF, vgames и PvX финансируют закупку трафика и отдельные проекты без продажи доли. Новому фонду с мобильным фокусом, вероятно, понадобится такой инструмент.</li>
+    <li><strong>Размер фондов сокращается, LP ждут подтверждённого DPI.</strong> Makers Fund IV вдвое меньше предыдущего фонда, а фандрайзинг в США — на минимуме с 2019 года. В переговорах с LP используют результаты в деньгах: 3,6x распределённого вложенного капитала у Makers (по данным фонда) и DPI 1,58x у Play Ventures. При этом у фондов 2021–2023 годов Play Ventures (кроме Future Fund) DPI пока 0–0,04x. Заявленный размер фонда не равен собранному и тем более свободному капиталу: по форме D в основную структуру BITKRAFT Fund III продано $64,35 млн из заявленных $275 млн, хотя полный объём фонда по открытым данным установить нельзя.</li>
+    <li><strong>Ликвидность приходит позже, чем предполагает стандартный срок фонда.</strong> По данным Carta, фонды 2018 года на ноябрь 2026 года всё ещё держат <span style="white-space:nowrap">56–67%</span> инвестиций при медианном DPI 0,15x, а из фондов старше 10 лет вложенный капитал вернули LP лишь около половины (раздел 4). Новому фонду стоит заранее закладывать продления срока и способы вернуть деньги LP помимо продажи компаний. Отсутствие выходов у фонда 2021 года, как у The Games Fund, само по себе не тревожный сигнал.</li>
+    <li><strong>Выходы — через стратегов и PE, а не через IPO.</strong> Самые быстрые выходы последних лет — турецкие мобильные студии: в Dream Games вошла CVC Capital Partners, контроль над Loom покупает Scopely. При этом у seed-инвесторов Loom были небольшие доли — 5% и 0,05%. Сделок с получением контроля над контентными компаниями дороже $100 млн в 2026 году почти столько же, сколько за 2023–2025 годы вместе.</li>
+    <li><strong>ИИ-раунды ведут генералисты с большими чеками.</strong> В раскрытых списках инвесторов крупнейших раундов в world models и 3D-генерацию профильных игровых фондов нет. Специализированному фонду конкурировать за такие сделки сложно, его поле — ранние стадии и компании на стыке ИИ и игр.</li>
+    <li><strong>Чего избегать — видно по провалам.</strong> Крупнейшие провалы последних лет (иллюстративные примеры из раздела 5) — дорогие PC- и консольные live-service-проекты команд ветеранов AAA, профинансированные на пике 2021–2022 годов, и Web3-игры.</li>
+  </ul>
+</section>
+
+
+
+<section id="recs">
+  <h2>Рекомендации для нового фонда: позиция автора «Gaming VC report» и моя</h2>
+  <p class="caveat"><strong>Что это.</strong> Здесь сравниваются рекомендации автора стороннего исследования «Gaming VC report» (папка проекта) и мои. Обе позиции — мнения, а не факты. Факты приведены в разделах 1–7, здесь — выводы из них. Допущения расчётов помечены. Вероятности сценариев субъективны и из данных не выводятся. Это аналитическая позиция, а не инвестиционная или юридическая консультация.</p>
+
+  <h3>Сводное сравнение</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Вопрос</th><th>Автор «Gaming VC report»</th><th>Моя рекомендация</th></tr></thead>
+    <tbody>
+      <tr><td>Итоговое решение</td><td>Условный GO</td><td>Условный GO с более узким тезисом: контент с входом после первых измеримых метрик; платформа выбирается по преимуществу команды</td></tr>
+      <tr><td>Размер фонда</td><td>$80–150 млн</td><td>Целевой $75–80 млн, потолок $100 млн; минимальное первое закрытие — $30–40 млн</td></tr>
+      <tr><td>Первый чек</td><td>$1–3 млн на pre-seed и seed</td><td>$0,5–2 млн, в среднем около $1,3 млн</td></tr>
+      <tr><td>Портфель и резерв</td><td>25–35 основных компаний, крупный резерв на последующие раунды</td><td>25–30 компаний; резерв — базово половина инвестируемого капитала (проверка при 40–60%)</td></tr>
+      <tr><td>Стадия входа</td><td>Pre-seed и seed; деньги выдаются этапами, следующие вложения — по метрикам продукта</td><td>Seed после первых измеримых метрик (софт-лонч, демо, вишлисты); pre-seed — исключение</td></tr>
+      <tr><td>Структура портфеля</td><td>Около половины — контент и IP; заметная доля инфраструктуры, ИИ, DTC и UGC; отдельная линия финансирования проектов, UA и под выручку</td><td>Базовый вариант 70 / 20 / 10: контент / прикладные инструменты и сервисы для студий на seed / проектное финансирование за долю выручки; UA-финансирование — через партнёров</td></tr>
+      <tr><td>Приоритетный сегмент</td><td>PC-студии; инфраструктура прямых платежей и UA для мобильных игр</td><td>Контент после недорогой измеримой проверки: мобильные игры — при преимуществе команды в UA и монетизации, PC — при небольшом бюджете и проверке демо и вишлистами</td></tr>
+      <tr><td>Сценарии 2027–2029 (субъективные веса)</td><td>Базовый 55–60%, бычий 20–25%, медвежий 20%</td><td>Базовый около 50%, бычий около 20%, медвежий около 30%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1. Размер фонда и чека</h3>
+  <p><strong>Моя рекомендация.</strong> Целевой размер $75–80 млн с потолком $100 млн. Минимальное первое закрытие (first close — момент, после которого фонд начинает инвестировать) — $30–40 млн. Первый чек $0,5–2 млн, в среднем около $1,3 млн, 25–30 компаний, резерв на последующие раунды — базово половина инвестируемого капитала. Все эти параметры — проектные решения и допущения, а не выводы, напрямую следующие из рыночных данных; порог первого закрытия — внутренний ориентир, а не рыночная норма.</p>
+  <ul>
+    <li><strong>Деньги в фонды собирать труднее, особенно новым управляющим.</strong> Makers Fund IV ($250 млн) вдвое меньше предыдущего фонда. Венчурный фандрайзинг в США в 2025 году — минимум с 2019 года. В 2026 году число фондов, которые создают новые управляющие, идёт к минимуму с 2016 года, а три фирмы (a16z, Thrive Capital, Founders Fund) собрали 48,1% всех денег (<a href="https://pitchbook.com/news/reports/q2-2026-pitchbook-nvca-venture-monitor">PitchBook-NVCA, Q2 2026</a>). Фонд, который может стартовать с $30–40 млн, реалистичнее фонда, которому для начала работы нужны $80 млн и более.</li>
+    <li><strong>Чем меньше фонд, тем меньше его доходность зависит от одного-двух исключительных выходов.</strong> По расчёту ниже, фонду на $80 млн при доле 7–10% для возврата LP 2,5–3 своих размеров нужна стоимость выходов портфельных компаний $2,3–4,0 млрд, фонду на $150 млн — $4,3–7,5 млрд. Это не обязательно несколько выходов дороже $1 млрд: результат может дать и один исключительный выход при высокой доле, но у крупного фонда зависимость от таких единичных случаев сильнее.</li>
+    <li><strong>Резерв важнее размера первого чека.</strong> К моменту исследования Konvoy только 4% игровых стартапов, привлёкших seed после Q4 2021, подняли Series A; у поздних когорт ещё не было на это времени, а за два года по когортам с 2018 года показатель — 11,5% (Konvoy). Число VC, вкладывающих в разработчиков контента, упало с 1 129 в 2024 году до 330 за первое полугодие 2025 года (PitchBook). Следующий раунд за портфельную компанию часто придётся вести самому фонду или доводить компанию до выручки.</li>
+    <li><strong>Вход после первых метрик.</strong> Loom Games привлекла seed уже после выхода своей игры, а через два месяца Scopely согласилась купить контроль при оценке более $1 млрд (выплаты при закрытии не раскрыты). Double Loop закрылась до глобального релиза первой игры. Многие провалы из раздела 5 — проекты, профинансированные до появления продукта; выборка иллюстративная. Под такой вход и рассчитан чек $0,5–2 млн; метрики проверки для мобильных игр и PC — в подразделе 4.</li>
+    <li><strong>UA-финансирование — через партнёров, а не со своего баланса.</strong> PvX Partners выдала более $750 млн обязательств, платформа vgames и General Catalyst — $500 млн. Фонд на $75–100 млн с ними несопоставим, поэтому разумнее открывать портфелю доступ к этим деньгам. Проектное финансирование за долю выручки (как Griffin SOF и Makers Fund IV) — базово 10% фонда и только для игр с уже работающим продуктом.</li>
+  </ul>
+  <p class="src"><strong>Как считали.</strong> Все величины — допущения базового варианта, а не отраслевые нормы. Инвестируемый капитал — около 82% фонда, остальное — вознаграждение управляющей компании и расходы; точная доля зависит от условий договора фонда. Резерв — половина инвестируемого капитала. Доля фонда в компании к выходу после размытия — 5–10%. Цель — вернуть LP 2,5–3 размера фонда; ориентир — 3,6x распределённого капитала у Makers Fund I. Вознаграждение управляющих за успех (carry) — 20% прибыли после возврата LP вложенного капитала; минимальная доходность (hurdle), реинвестирование и сроки денежных потоков не учитываются. Фонд $80 млн: инвестируемые ≈ $66 млн, половина — в резерв, ≈ $33 млн на первые чеки, при 25 компаниях ≈ $1,3 млн на компанию. Чтобы LP получили $200–240 млн, фонду нужно $230–280 млн выручки от выходов; при доле 7–10% это $2,3–4,0 млрд стоимости акций портфельных компаний при выходе. Речь о стоимости акций, а не о стоимости компании (EV): долг, привилегии при ликвидации и выплаты по результатам уменьшают сумму, которая достаётся фонду, поэтому в рабочей модели выручку нужно считать по каждой компании отдельно. Для сравнения: сделок с получением контроля над контентными компаниями дороже $100 млн за 9 месяцев 2026 года — 18 по всему рынку (раздел 1).</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Размер фонда</th><th>Нужно выручки от выходов</th><th>При доле 5%</th><th>При доле 7%</th><th>При доле 10%</th></tr></thead>
+    <tbody>
+      <tr><td>$80 млн</td><td class="num">$230–280 млн</td><td class="num">$4,6–5,6 млрд</td><td class="num">$3,3–4,0 млрд</td><td class="num">$2,3–2,8 млрд</td></tr>
+      <tr><td>$100 млн</td><td class="num">$288–350 млн</td><td class="num">$5,8–7,0 млрд</td><td class="num">$4,1–5,0 млрд</td><td class="num">$2,9–3,5 млрд</td></tr>
+      <tr><td>$150 млн</td><td class="num">$431–525 млн</td><td class="num">$8,6–10,5 млрд</td><td class="num">$6,2–7,5 млрд</td><td class="num">$4,3–5,3 млрд</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Таблица чувствительности: требуемая суммарная стоимость акций портфельных компаний при выходе, чтобы вернуть LP 2,5–3 размера фонда, при допущениях выше.</p>
+  <p><strong>Где расходимся.</strong> Автор допускает фонд до $150 млн и первый чек до $3 млн. Я ограничил бы размер $100 млн: такой фонд проще собрать, и его доходность меньше зависит от одного-двух исключительных выходов. В остальном позиции близки: оба за концентрированный портфель, крупный резерв, поэтапную выдачу денег по метрикам и отказ от копирования крупных фондов. Обе позиции — проектные решения, а не выводы, доказанные статистикой: открытых данных для определения оптимального размера фонда недостаточно.</p>
+
+  <h3>2. Сценарии на 2027–2029 годы: субъективные плановые веса</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Сценарий</th><th>Суть (формулировка автора)</th><th>Автор</th><th>Моя оценка</th><th>Что это значит для фонда</th></tr></thead>
+    <tbody>
+      <tr><td>Базовый</td><td>Рынок игр растёт на несколько процентов в год, венчур в студии остаётся на плато ниже 2021–2022 годов. Крупные ИИ-раунды раздувают общие цифры, seed остаётся избирательным, часть проектов уходит в проектное и UA-финансирование</td><td>55–60%</td><td>около 50%</td><td>Работа по плану: конкуренция за seed низкая, выходы через стратегов и PE</td></tr>
+      <tr><td>Бычий</td><td>ИИ заметно снижает стоимость разработки, прямые продажи улучшают маржу мобильных игр, UGC и PC дают несколько крупных IP. Ранний игровой венчур растёт за счёт эффективности, а не роста оценок</td><td>20–25%</td><td>около 20%</td><td>Растут оценки и конкуренция на входе; ранний старт фонда выгоден</td></tr>
+      <tr><td>Медвежий</td><td>ИИ увеличивает предложение игр быстрее, чем снижает стоимость продвижения. Продвижение дорожает, платформы сохраняют жёсткие условия, фонды 2021–2024 годов слабо возвращают деньги. Новым игровым фондам ещё труднее собирать капитал</td><td>20%</td><td>около 30%</td><td>Первое закрытие затягивается; портфелю нужны резерв и UA-партнёры; выходы дешевле</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Почему у меня выше вес медвежьего сценария.</strong> Его признаки уже видны в данных. Средняя стоимость установки в мобильных играх выросла на 30% при падении загрузок на 25% (первое полугодие 2026 года). Игр в Steam выходит больше: около 20 тыс. в 2025 году против 18,5 тыс. в 2024-м. Фонды 2021–2023 годов почти не вернули денег: у Play Ventures DPI 0–0,04x, кроме Future Fund. Создание фондов новыми управляющими в США — на минимуме с 2016 года. Признаков бычьего сценария, то есть удешевления разработки игр благодаря ИИ, в найденных источниках нет: ИИ-деньги идут в инструменты, а не в студии. Сдерживает медвежий сценарий оживление выходов: сделок с получением контроля над контентными компаниями дороже $100 млн в 2026 году почти столько же, сколько за 2023–2025 годы вместе. Это субъективные плановые веса, а не вероятности, рассчитанные по данным. Важнее индикаторы ниже: по ним веса стоит пересматривать раз в квартал.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Индикатор</th><th>Сейчас</th><th>В пользу бычьего</th><th>В пользу медвежьего</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>Венчур в контентные стартапы за квартал</td><td>$270,7 млн (Q3 2026), минимум с Q4 2017</td><td>Устойчиво от $0,5 млрд (Q3 2023 — $514 млн)</td><td>Остаётся ниже $0,3 млрд</td><td>PitchBook (<a href="https://fortune.com/2026/10/19/the-biggest-gaming-deals-of-2026-are-really-ai-deals/">Fortune</a>, <a href="https://gameindustrylibrary.com/documents/gaming-report-q3-2023/read">Q3 2023</a>)</td></tr>
+      <tr><td>Pre-seed и seed за квартал</td><td>≈ $0,1 млрд (Q2 и Q3 2026)</td><td>Возврат к ≈ $0,2 млрд (Q2 2025, расчётно из −56% г/г)</td><td>Дальнейшее снижение</td><td>InvestGame (раздел 1)</td></tr>
+      <tr><td>Сделки с получением контроля над контентными компаниями дороже $100 млн</td><td>18 за 9 месяцев 2026 года</td><td>Не меньше 15–20 в год</td><td>Возврат к ≈ 6 в год (среднее 2023–2025, расчётно)</td><td>InvestGame (раздел 1)</td></tr>
+      <tr><td>Средняя мировая стоимость установки (CPI) в мобильных играх</td><td>$0,56, +30% г/г (первое полугодие 2026)</td><td>Стабилизация или снижение</td><td>Дальнейший рост</td><td><a href="https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/">PocketGamer.biz</a></td></tr>
+      <tr><td>Новые игры Steam с валовыми продажами более $100 тыс.</td><td>≈ 1 700 в 2025 году (≈ 1 300 в 2024)</td><td>Рост числа и доли</td><td>Снижение</td><td><a href="https://newsletter.gamediscover.co/p/what-steams-2026-biz-update-tells">GameDiscoverCo</a></td></tr>
+      <tr><td>Возвраты фондов 2021–2023 годов</td><td>Play Ventures: Fund II — DPI 0,04x, Fund III — 0,00x</td><td>Рост DPI молодых фондов</td><td>DPI остаётся около нуля</td><td><a href="https://www.play.vc/fund-update-q1-2026">play.vc</a></td></tr>
+      <tr><td>Сбор новых игровых фондов</td><td>Q2 2026 — более $2 млрд, Q3 — $883 млн; по форме D в основную структуру BITKRAFT Fund III продано $64 млн из заявленных $275 млн (полный объём фонда не установлен)</td><td>Рост объёмов и фактически собранных сумм</td><td>Снижение; разрыв между объявленными и подтверждёнными суммами</td><td>Drake Star, <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=1964761&amp;type=D&amp;dateb=&amp;owner=include&amp;count=40">SEC</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Условия «запускать / не запускать»</h3>
+  <div class="cols">
+    <div class="card"><h3>GO — автор (все четыре условия)</h3><ul>
+      <li>Есть якорные обязательства хотя бы на существенную часть первого закрытия.</li>
+      <li>У команды есть собственное преимущество: дистрибуция, UA, издательская работа, данные или ИИ-производство.</li>
+      <li>Для значимой доходности модели не нужны $250–500 млн.</li>
+      <li>Портфель даёт ликвидность не только через редкие продажи студий.</li>
+    </ul></div>
+    <div class="card"><h3>GO — моя версия (все пять условий)</h3><ul>
+      <li>Подписанные обязательства якорных LP — не меньше 40–50% целевого первого закрытия до публичного старта фандрайзинга (внутренний порог).</li>
+      <li>У команды есть реализованные выходы с возвратом денег (DPI), а не только переоценки портфеля.</li>
+      <li>Отбор воспроизводим и опирается на данные: скрининг по метрикам (Sensor Tower для мобильных игр, данные Steam для PC), вход после первых метрик.</li>
+      <li>Модель доходности посчитана по отдельным компаниям (доля, долг, привилегии при ликвидации) и при размере $75–100 млн не требует нескольких выходов дороже $1 млрд.</li>
+      <li>Заранее выстроены отношения с покупателями (Scopely и Savvy, Playtika, Miniclip, MTG, CVC Capital Partners) и с UA-финансистами (PvX Partners, vgames и General Catalyst).</li>
+    </ul></div>
+    <div class="card"><h3>NO-GO — автор (достаточно одного)</h3><ul>
+      <li>Стратегия сводится к «нанять известных игровых инвесторов и финансировать опытные команды на ранней стадии».</li>
+      <li>Доказательством результата служат переоценки компаний, а не возврат денег.</li>
+      <li>Экономика фонда требует нескольких выходов дороже $1 млрд.</li>
+    </ul></div>
+    <div class="card"><h3>NO-GO — моя версия (достаточно одного)</h3><ul>
+      <li>За 9–12 месяцев фандрайзинга не набрано минимальное первое закрытие ($30–40 млн, внутренний порог).</li>
+      <li>Основа тезиса — дорогие PC- и консольные проекты до появления продукта, AAA live-service или Web3.</li>
+      <li>Тезис требует участия в ИИ мега-раундах, где лидируют генералисты с чеками от $100 млн.</li>
+      <li>Выходы планируются через IPO, а не через стратегов и PE.</li>
+      <li>Условия NO-GO автора тоже остаются в силе.</li>
+    </ul></div>
+  </div>
+  <p><strong>Итог.</strong> Оба вердикта — «условный GO». Различия в двух вещах. Мои условия измеримы: в них есть пороги по деньгам и срокам. И мой тезис уже: контент с входом после первых метрик, а платформа выбирается по преимуществу команды; автор оставляет широкую смесь контента и инфраструктуры.</p>
+
+  <h3>4. Привлекательность сегментов</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Сегмент</th><th>Автор</th><th>Моя оценка для фонда на $75–100 млн</th><th>Основание</th></tr></thead>
+    <tbody>
+      <tr><td>Мобильные студии</td><td>Выборочно: большой рынок, сложный UA; сочетать с UA-капиталом</td><td><strong>Высокая</strong> при условии, что у команды есть преимущество в UA и монетизации. Вход после софт-лонча по когортным метрикам: удержание D1/D7/D30, доля платящих, ARPDAU, CPI по странам и каналам, окупаемость рекламы на D30/D90, срок окупаемости. UA — через партнёров</td><td>Самые быстрые и крупные сделки последних лет — мобильные: Loom (оценка более $1 млрд через два месяца после закрытия seed; доли seed-инвесторов — 5% и 0,05%), Dream Games (≈ $5 млрд), игровой бизнес Niantic ($3,5 млрд), Moonton (более $6 млрд, закрытие не подтверждено); в 2024 году — SuperPlay (до $2 млрд), Easybrain ($1,2 млрд), Plarium (до $820 млн) (<a href="https://gameworldobserver.com/2025/01/27/biggest-gaming-deals-2024-investgame-report">Game World Observer</a>). Активные покупатели: Scopely и Savvy, CVC Capital Partners, Playtika, Miniclip, MTG. Риски: загрузки −25%, средний CPI +30% в первом полугодии 2026 года; до Series A доходят немногие. Список сделок не сопоставлен с числом неудачных попыток: он показывает широту круга покупателей, а не вероятность успеха</td></tr>
+      <tr><td>PC-студии</td><td>Высокая при дисциплине бюджетов и преимуществе в данных</td><td><strong>Средняя</strong>; высокая для небольших бюджетов после проверки: вишлисты, конверсия демо и плейтестов, пересчёт валовой выручки в чистую, бюджет производства и маркетинга</td><td>Из ≈ 20 тыс. релизов 2025 года валовые продажи более $100 тыс. у ≈ 8,5%, более $500 тыс. — у ≈ 3% (в знаменатель входят все релизы, включая самые малые); число успешных игр растёт (≈ 1 300 → 1 700). Крупнейшие провалы — дорогие PC live-service-проекты (Supervive, Spectre Divide, Splitgate 2, Stormgate, MindsEye). Пример масштаба выхода — IPO Coffee Stain с капитализацией $616 млн</td></tr>
+      <tr><td>Консольные студии</td><td>Средняя для венчура, выше для проектного финансирования</td><td><strong>Низкая</strong> для долей; проектное финансирование — только при обязательствах издателя</td><td>Рынок $46,9 млрд, +5,1%, но длинные циклы и высокие бюджеты. Провалы: Concord (Firewalk, бывшая студия ProbablyMonsters), Samson (Liquid Swords), MindsEye</td></tr>
+      <tr><td>ИИ, инструменты разработки, 3D, world models</td><td>Высокая, но оценки и конкуренция с фондами-генералистами уже высоки</td><td><strong>Низкая</strong> на поздних раундах; <strong>средняя</strong> — прикладные инструменты для студий на pre-seed и seed</td><td>Раунды $150–500 млн (General Intuition, Meshy, Tripo AI, Decart) ведут генералисты, профильных игровых фондов в раскрытых списках инвесторов нет. Фонд на $75–100 млн не сможет сохранять долю в следующих раундах</td></tr>
+      <tr><td>Инфраструктура прямых платежей и UA для мобильных игр</td><td>Очень высокая</td><td><strong>Средняя</strong>: рынок подтверждён, лидеры уже профинансированы</td><td>Оборот Appcharge вырос с $0,5 до $1 млрд за 8 месяцев, Series B $58 млн во главе с IVP. PvX — более $750 млн обязательств, vgames и General Catalyst — $500 млн. Для seed-фонда это скорее партнёры портфеля; новые компании в нише будут конкурировать с профинансированными лидерами</td></tr>
+      <tr><td>UGC и инфраструктура для авторов</td><td>Высокая</td><td><strong>Средняя</strong></td><td>Масштаб подтверждён: Overwolf выплатила авторам $400 млн в 2026 году, 113 млн MAU; у Astrocade — около 5 млн активных пользователей в месяц. Выходов с раскрытой доходностью нет: Ready Player Me (привлекла $72 млн) куплена Netflix за нераскрытую сумму</td></tr>
+      <tr><td>AdTech</td><td>Не оценивается</td><td><strong>Низкая</strong> для seed-фонда</td><td>Капиталоёмкие поздние раунды и IPO: AppsFlyer — $1 млрд Series E, Liftoff — IPO на $503 млн</td></tr>
+      <tr><td>AR/XR-устройства</td><td>Не оценивается</td><td><strong>Низкая</strong></td><td>Производство «железа», крупные раунды: RayNeo — $143 млн, Xreal и Viture — по $100 млн (Q1 2026)</td></tr>
+      <tr><td>Web3-игры</td><td>Нишевая</td><td><strong>Не инвестировать</strong></td><td>Более 90% проектов не работают, финансирование студий к 2025 году упало на 93%, закрытия продолжаются в 2026 году</td></tr>
+      <tr><td>Киберспортивные команды и операторы</td><td>Низкая без программной составляющей</td><td>Данных в обзоре нет; оценку автора не проверял</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src"><strong>Где согласны и где нет.</strong> Направление оценок совпадает для консолей, Web3 и дорогих проектов до появления продукта: оба оцениваем их ниже остальных. Главное расхождение — мобильные студии: автор оценивает их выборочно, я — выше, но при условии преимущества команды в UA и монетизации. На мобильные студии приходится большинство крупных сделок последних лет, однако эта выборка не сопоставлена с числом неудачных попыток, поэтому превосходство мобильных игр над PC по доходности венчура открытые данные не доказывают. Инфраструктуру, ИИ и UGC автор оценивает выше меня: рост там подтверждён, но для фонда на $75–100 млн доступны только ранние раунды, а поздние ведут генералисты. Источники фактов — разделы 1–7, если не указано иное.</p>
+</section>
+
+<section id="glossary">
+  <h2>Глоссарий</h2>
+  <p class="src">Аббревиатуры и термины, которые встречаются на странице и в цитируемых отчётах. Основа — файл «Gaming VC glossary» из папки проекта; термины, отмеченные звёздочкой (*), добавлены для этой страницы. Определения упрощены для практического использования, сгруппированы по темам, а не по алфавиту.</p>
+  <h3>Венчурные инвестиции и управление фондами</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>VC</td><td>Venture Capital — венчурный капитал, инвестиции в компании с высоким потенциалом роста и высоким риском.</td></tr>
+      <tr><td>PE</td><td>Private Equity — инвестиции в частные компании, преимущественно более зрелые.</td></tr>
+      <tr><td>CVC</td><td>Corporate Venture Capital — корпоративные венчурные инвестиции. Не путать с CVC Capital Partners — инвестиционной компанией (PE), которая на этой странице всегда названа полным именем.</td></tr>
+      <tr><td>GP</td><td>General Partner — управляющий партнёр фонда. В широком смысле — управляющая фондом команда или структура.</td></tr>
+      <tr><td>LP</td><td>Limited Partner — инвестор венчурного фонда.</td></tr>
+      <tr><td>AUM</td><td>Assets Under Management — совокупная стоимость активов под управлением.</td></tr>
+      <tr><td>M&amp;A</td><td>Mergers and Acquisitions — слияния и поглощения компаний.</td></tr>
+      <tr><td>Equity</td><td>Доля в капитале компании.</td></tr>
+      <tr><td>Fundraising</td><td>Процесс привлечения капитала в фонд или компанию.</td></tr>
+      <tr><td>Dry powder</td><td>Капитал фонда, ещё доступный для инвестирования.</td></tr>
+      <tr><td>Commitments</td><td>Обязательства инвесторов предоставить фонду определённую сумму капитала.</td></tr>
+      <tr><td>Uncalled commitments</td><td>Обязательства LP по внесению капитала, который фонд ещё не запросил.</td></tr>
+      <tr><td>Anchor LP</td><td>Якорный инвестор, предоставляющий значительную часть капитала фонда и облегчающий привлечение других LP.</td></tr>
+      <tr><td>First close</td><td>Первое закрытие фонда, после которого он обычно может начинать инвестиционную деятельность.</td></tr>
+      <tr><td>Vintage</td><td>Год начала инвестиционной деятельности фонда или формирования соответствующего поколения фондов.</td></tr>
+      <tr><td>Vehicle</td><td>Отдельная инвестиционная структура: фонд, специальная компания или иной механизм инвестирования.</td></tr>
+      <tr><td>SOF</td><td>Special Opportunities Fund — фонд специальных инвестиционных возможностей.</td></tr>
+      <tr><td>Opportunity fund*</td><td>Отдельный фонд управляющего для дополнительных вложений в компании портфеля на более поздних раундах.</td></tr>
+      <tr><td>Form D</td><td>Уведомление американской SEC о размещении ценных бумаг в рамках определённых исключений из требований регистрации. В нём указываются объём размещения и уже проданная сумма.</td></tr>
+      <tr><td>Form ADV*</td><td>Регистрационная форма инвестиционного советника в SEC: список фондов под управлением, их активы и число инвесторов.</td></tr>
+      <tr><td>Стратег (strategic investor)*</td><td>Отраслевая компания — издатель, платформа, производитель, — которая инвестирует или покупает компании ради своих бизнес-целей.</td></tr>
+      <tr><td>Фонд-генералист*</td><td>Венчурный фонд без отраслевой специализации, инвестирующий в разные секторы.</td></tr>
+      <tr><td>Incumbents</td><td>Крупные устоявшиеся игроки рынка.</td></tr>
+      <tr><td>Principals</td><td>Ключевые руководители или инвестиционные специалисты фонда.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Доходность и финансовые показатели</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>IRR</td><td>Internal Rate of Return — внутренняя норма доходности с учётом времени денежных потоков.</td></tr>
+      <tr><td>Net IRR</td><td>Доходность LP после учёта комиссий, расходов фонда и вознаграждения управляющих.</td></tr>
+      <tr><td>DPI</td><td>Distributions to Paid-In Capital — отношение фактически возвращённых инвесторам средств к внесённому капиталу. Например, DPI 1,58x означает, что на каждый внесённый доллар инвесторам уже возвращено $1,58, независимо от стоимости оставшихся активов фонда.</td></tr>
+      <tr><td>TVPI</td><td>Total Value to Paid-In Capital — отношение суммы возвращённых средств и остаточной стоимости портфеля к внесённому капиталу.</td></tr>
+      <tr><td>ROI</td><td>Return on Investment — рентабельность инвестиций.</td></tr>
+      <tr><td>ARR</td><td>Annual Recurring Revenue — годовая регулярная выручка, характерная для подписочных бизнес-моделей.</td></tr>
+      <tr><td>TAM</td><td>Total Addressable Market — общий потенциальный объём доступного рынка.</td></tr>
+      <tr><td>Valuation</td><td>Оценка стоимости компании.</td></tr>
+      <tr><td>Valuation mark-up</td><td>Повышение расчётной стоимости инвестиции без обязательной продажи актива.</td></tr>
+      <tr><td>Gross revenue</td><td>Валовая выручка до соответствующих вычетов и расходов.</td></tr>
+      <tr><td>Annualized transaction volume</td><td>Объём транзакций, экстраполированный на год. Не равен выручке компании.</td></tr>
+      <tr><td>Unit economics</td><td>Экономика отдельной единицы бизнеса: клиента, игрока, транзакции или продукта.</td></tr>
+      <tr><td>Enterprise value (EV)</td><td>Стоимость операционного бизнеса с учётом структуры капитала.</td></tr>
+      <tr><td>Equity value*</td><td>Стоимость акций компании, приходящаяся на акционеров; отличается от стоимости компании (EV) на величину долга и других обязательств.</td></tr>
+      <tr><td>Carry (carried interest)*</td><td>Вознаграждение управляющих за успех — доля прибыли фонда после возврата LP вложенного капитала; в расчётах на этой странице принята равной 20%.</td></tr>
+      <tr><td>Earn-out*</td><td>Часть цены сделки, которую покупатель доплачивает позже, если компания достигнет оговорённых результатов.</td></tr>
+      <tr><td>IPO*</td><td>Initial Public Offering — первичное публичное размещение акций на бирже.</td></tr>
+      <tr><td>PIPE*</td><td>Private Investment in Public Equity — частное размещение акций уже публичной компании.</td></tr>
+      <tr><td>SPAC*</td><td>Special Purpose Acquisition Company — публичная компания, созданная для слияния с частной компанией и вывода её на биржу.</td></tr>
+      <tr><td>Capital efficiency</td><td>Эффективность использования привлечённого капитала.</td></tr>
+      <tr><td>Exit</td><td>Выход инвестора из инвестиции, например посредством продажи доли.</td></tr>
+      <tr><td>Write-off</td><td>Списание стоимости инвестиции.</td></tr>
+      <tr><td>Cash realization</td><td>Превращение стоимости инвестиции в фактически полученные денежные средства.</td></tr>
+      <tr><td>Time-to-liquidity</td><td>Время до появления возможности реализовать инвестицию и получить ликвидность.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Стадии и механизмы финансирования</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Pre-seed</td><td>Самая ранняя стадия финансирования — формирование команды, концепции или прототипа.</td></tr>
+      <tr><td>Seed</td><td>Посевная стадия — разработка продукта и проверка его рыночного потенциала.</td></tr>
+      <tr><td>Series A, B, C, D, E</td><td>Последовательные раунды венчурного финансирования по мере развития компании.</td></tr>
+      <tr><td>Early-stage</td><td>Ранние стадии инвестирования.</td></tr>
+      <tr><td>Late-stage</td><td>Поздние стадии инвестирования.</td></tr>
+      <tr><td>Venture growth*</td><td>Стадия в классификации PitchBook: поздние раунды зрелых компаний с венчурным финансированием.</td></tr>
+      <tr><td>Growth</td><td>Финансирование масштабирования уже сформировавшегося бизнеса.</td></tr>
+      <tr><td>Мега-раунд (megadeal)*</td><td>Раунд на $100 млн и более — так их выделяет PitchBook.</td></tr>
+      <tr><td>Initial check</td><td>Размер первоначальной инвестиции фонда в компанию.</td></tr>
+      <tr><td>Follow-on</td><td>Последующая инвестиция в существующую портфельную компанию; в отчётах Drake Star так же называют следующий фонд того же управляющего.</td></tr>
+      <tr><td>Первичные инвестиции (primary)*</td><td>Покупка новых акций: деньги получает сама компания.</td></tr>
+      <tr><td>Вторичная сделка (secondary)*</td><td>Покупка долей у существующих акционеров: деньги получают продавцы, а не компания.</td></tr>
+      <tr><td>Рекапитализация*</td><td>Изменение структуры капитала: например, выкуп долей прежних инвесторов за счёт нового капитала и долга.</td></tr>
+      <tr><td>Объявленная и закрытая сделка*</td><td>Объявленная — подписано соглашение; закрытая — сделка завершена после одобрений. Трекеры относят сделки к периодам по разным датам.</td></tr>
+      <tr><td>Private placement</td><td>Частное размещение ценных бумаг среди инвесторов.</td></tr>
+      <tr><td>Buyout</td><td>Приобретение компании или контролирующей доли в ней.</td></tr>
+      <tr><td>Take-private</td><td>Выкуп публичной компании с последующим уходом с биржи.</td></tr>
+      <tr><td>Project finance</td><td>Финансирование конкретного проекта, а не компании в целом.</td></tr>
+      <tr><td>Revenue share</td><td>Модель финансирования или сотрудничества, предполагающая получение доли выручки.</td></tr>
+      <tr><td>Revenue-based financing</td><td>Финансирование, при котором возврат капитала привязан к выручке бизнеса.</td></tr>
+      <tr><td>Non-dilutive financing</td><td>Финансирование без размытия долей существующих акционеров.</td></tr>
+      <tr><td>Milestone financing</td><td>Поэтапное финансирование при достижении согласованных целей разработки.</td></tr>
+      <tr><td>Publisher advances</td><td>Авансовое финансирование разработки игры издателем.</td></tr>
+      <tr><td>Co-financing</td><td>Совместное финансирование проекта несколькими участниками.</td></tr>
+      <tr><td>Capital stack</td><td>Совокупность различных источников финансирования компании или проекта.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Игровая индустрия и технологии</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>AAA</td><td>Условное обозначение высокобюджетных игр с масштабной разработкой и маркетингом.</td></tr>
+      <tr><td>Indie</td><td>Независимые игровые студии и проекты.</td></tr>
+      <tr><td>IP</td><td>Intellectual Property — интеллектуальная собственность: игровые вселенные, бренды, персонажи, технологии и права на них.</td></tr>
+      <tr><td>AI</td><td>Artificial Intelligence — искусственный интеллект (на странице — ИИ).</td></tr>
+      <tr><td>UGC</td><td>User-Generated Content — контент, создаваемый пользователями.</td></tr>
+      <tr><td>Моды (mods)*</td><td>Модификации игр, созданные пользователями: новые предметы, карты, режимы.</td></tr>
+      <tr><td>DTC / D2C</td><td>Direct-to-Consumer — прямые продажи конечному потребителю, например через собственный веб-магазин игры.</td></tr>
+      <tr><td>UA</td><td>User Acquisition — привлечение пользователей, преимущественно посредством маркетинга.</td></tr>
+      <tr><td>UA financing</td><td>Финансирование расходов на привлечение пользователей.</td></tr>
+      <tr><td>Adtech</td><td>Advertising Technology — технологии цифровой рекламы.</td></tr>
+      <tr><td>Dev tools</td><td>Developer Tools — инструменты для разработчиков.</td></tr>
+      <tr><td>AR / XR*</td><td>Augmented / Extended Reality — дополненная и расширенная реальность; на странице — AR-очки и XR-устройства.</td></tr>
+      <tr><td>NPC</td><td>Non-Player Character — неигровой персонаж, управляемый программой.</td></tr>
+      <tr><td>NFT</td><td>Non-Fungible Token — невзаимозаменяемый цифровой токен.</td></tr>
+      <tr><td>Web3</td><td>Экосистема продуктов и технологий на основе блокчейна и децентрализации.</td></tr>
+      <tr><td>World models</td><td>AI-модели, обученные представлять и прогнозировать состояние и динамику окружающего мира или виртуальной среды.</td></tr>
+      <tr><td>Creator economy</td><td>Экономика, построенная вокруг независимых создателей контента.</td></tr>
+      <tr><td>Self-publishing</td><td>Самостоятельное издание игры без традиционного внешнего издателя.</td></tr>
+      <tr><td>Discovery</td><td>Процесс обнаружения игры потенциальными покупателями.</td></tr>
+      <tr><td>Distribution</td><td>Распространение продукта и обеспечение его доступности аудитории.</td></tr>
+      <tr><td>Live-service / live-operated games</td><td>Игры, которые продолжают активно поддерживаться и развиваться после релиза.</td></tr>
+      <tr><td>First-party data</td><td>Данные о пользователях, собранные компанией непосредственно.</td></tr>
+      <tr><td>Platform certification</td><td>Процедура проверки соответствия игры требованиям платформодержателя.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Игровые метрики и показатели роста</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>MAU</td><td>Monthly Active Users — количество уникальных активных пользователей за месяц.</td></tr>
+      <tr><td>CPI</td><td>Cost per Install — стоимость привлечения одной установки игры.</td></tr>
+      <tr><td>ROAS</td><td>Return on Advertising Spend — отношение выручки, полученной от рекламы, к рекламным расходам.</td></tr>
+      <tr><td>Retention</td><td>Удержание пользователей — доля игроков, возвращающихся в игру через определённый период.</td></tr>
+      <tr><td>Wishlists</td><td>Добавления игры в список желаемого, например в Steam.</td></tr>
+      <tr><td>Cohort analysis</td><td>Анализ поведения отдельных групп пользователей, объединённых общим признаком или периодом привлечения.</td></tr>
+      <tr><td>Playtest conversion</td><td>Доля участников игрового тестирования, совершивших определённое целевое действие.</td></tr>
+      <tr><td>Traction</td><td>Измеримые признаки востребованности продукта и развития бизнеса.</td></tr>
+      <tr><td>Telemetry</td><td>Автоматически собираемые данные о поведении игроков и работе продукта.</td></tr>
+      <tr><td>Gameplay sessions</td><td>Игровые сессии; не следует путать с количеством уникальных игроков.</td></tr>
+      <tr><td>Monetization throughput</td><td>Объём денежных операций, обеспечиваемых системой монетизации за определённый период.</td></tr>
+      <tr><td>Product-market validation</td><td>Подтверждение востребованности продукта на рынке.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Термины инвестиционной аналитики</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Picks-and-shovels</td><td>«Кирки и лопаты» — инвестиции в технологии и инфраструктуру, которыми пользуются участники отрасли, вместо инвестиций непосредственно в конечные продукты.</td></tr>
+      <tr><td>Barbell strategy</td><td>«Стратегия штанги» — концентрация капитала на двух противоположных полюсах с относительно слабым присутствием в середине.</td></tr>
+      <tr><td>Headline dollars</td><td>Совокупный объём инвестиций, фигурирующий в заголовках отчётов и не обязательно отражающий состояние всех сегментов рынка.</td></tr>
+      <tr><td>Broad-based recovery</td><td>Широкое восстановление рынка, охватывающее большинство его сегментов.</td></tr>
+      <tr><td>Upside</td><td>Потенциал роста стоимости инвестиции и получения прибыли.</td></tr>
+      <tr><td>Asymmetric upside</td><td>Ситуация, при которой потенциальная прибыль существенно превышает возможный убыток.</td></tr>
+      <tr><td>Hit risk</td><td>Риск того, что игра не станет коммерчески успешной.</td></tr>
+      <tr><td>Binary risk</td><td>Риск с преимущественно двумя крайними исходами: крупный успех или существенная потеря инвестиций.</td></tr>
+      <tr><td>Edge</td><td>Устойчивое конкурентное преимущество инвестора или компании.</td></tr>
+      <tr><td>Underwriting</td><td>Комплексная оценка инвестиционной возможности, рисков и ожидаемой доходности перед принятием решения.</td></tr>
+      <tr><td>Benchmark</td><td>Эталонный показатель для сравнительной оценки.</td></tr>
+      <tr><td>Sanity check</td><td>Проверка правдоподобности данных или выводов.</td></tr>
+      <tr><td>Taxonomy</td><td>Система классификации компаний, сделок и рыночных сегментов.</td></tr>
+      <tr><td>Universe</td><td>Совокупность компаний или сделок, включённых в исследуемую выборку.</td></tr>
+      <tr><td>Breakout</td><td>Компания или продукт, демонстрирующие исключительный рост относительно рынка.</td></tr>
+      <tr><td>Bottleneck</td><td>Узкое место, ограничивающее дальнейшее развитие бизнеса.</td></tr>
+      <tr><td>Exit optionality</td><td>Наличие нескольких потенциальных способов выхода из инвестиции.</td></tr>
+      <tr><td>Portfolio construction</td><td>Формирование структуры инвестиционного портфеля с учётом рисков, концентрации и ожидаемой доходности.</td></tr>
+      <tr><td>Sleeve</td><td>Отдельная часть портфеля, выделенная под конкретную инвестиционную стратегию.</td></tr>
+      <tr><td>Bull scenario</td><td>Оптимистичный сценарий развития рынка.</td></tr>
+      <tr><td>Bear scenario</td><td>Пессимистичный сценарий развития рынка.</td></tr>
+      <tr><td>GO / NO-GO</td><td>Решение о целесообразности запуска проекта или отказе от него.</td></tr>
+      <tr><td>Right censoring*</td><td>Искажение показателей у недавних когорт: у них ещё не было времени дойти до события (например, до следующего раунда), поэтому доля успешных занижена.</td></tr>
+      <tr><td>Self-reported</td><td>Данные, раскрытые самой компанией или фондом, без обязательной независимой проверки.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Обозначения отчётных периодов</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>YoY (г/г)</td><td>Year-over-Year — изменение относительно аналогичного периода предыдущего года.</td></tr>
+      <tr><td>QoQ*</td><td>Quarter-over-Quarter — изменение относительно предыдущего квартала.</td></tr>
+      <tr><td>YTD</td><td>Year-to-Date — период с начала текущего года до отчётной даты.</td></tr>
+      <tr><td>LTM*</td><td>Last Twelve Months — последние 12 месяцев до отчётной даты (на странице — «за 12 месяцев к Q2»).</td></tr>
+      <tr><td>H1 / H2</td><td>Первое / второе полугодие.</td></tr>
+      <tr><td>Q1–Q4</td><td>Первый — четвёртый кварталы года.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Десять терминов, наиболее важных для запуска фонда</h3>
+  <div class="tbl"><table class="gloss">
+    <thead><tr><th>Термин</th><th>Почему важен</th></tr></thead>
+    <tbody>
+      <tr><td>DPI</td><td>Показывает реальные возвраты капитала инвесторам.</td></tr>
+      <tr><td>TVPI</td><td>Позволяет оценить совокупный инвестиционный результат фонда.</td></tr>
+      <tr><td>Net IRR</td><td>Позволяет оценить доходность с позиции LP.</td></tr>
+      <tr><td>Dry powder</td><td>Характеризует доступный инвестиционный капитал конкурентов.</td></tr>
+      <tr><td>Anchor LP</td><td>Один из ключевых факторов успешного запуска нового фонда.</td></tr>
+      <tr><td>Picks-and-shovels</td><td>Отражает текущее смещение капитала в игровую инфраструктуру.</td></tr>
+      <tr><td>Non-dilutive financing</td><td>Альтернативный класс финансирования игровых компаний.</td></tr>
+      <tr><td>Project finance</td><td>Позволяет инвестировать непосредственно в отдельные игры.</td></tr>
+      <tr><td>Capital efficiency</td><td>Критерий эффективности игровых компаний в условиях ограниченного капитала.</td></tr>
+      <tr><td>Edge</td><td>Определяет, почему предприниматели и LP должны выбрать именно наш фонд.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <p>Версия 5 от 04.12.2026. Подготовлено по открытым источникам на английском и русском языках: квартальные и годовые отчёты InvestGame / Aream &amp; Co., Drake Star, Konvoy, открытые части отчётов PitchBook, Crunchbase News, Tech.eu, Newzoo, GameDiscoverCo, раскрытия в SEC (форма D), отраслевая пресса (GamesBeat, PocketGamer.biz, Game Developer, PC Gamer), сообщения компаний и фондов. В версии 2 добавлены данные, найденные при проверке стороннего отчёта «Gaming VC report»: каждый факт перепроверен по первоисточнику, неподтверждённые и оценочные утверждения этого отчёта не использованы. Добавлен глоссарий. В версии 3 добавлен раздел с рекомендациями для нового фонда: сравнение позиции автора «Gaming VC report» и моей. В версии 4 учтены замечания независимой рецензии «Gaming VC expert review»: разведены объявленные и закрытые сделки, первичные и вторичные деньги, оценка компании и выплаты инвесторам; уточнены данные BITKRAFT, Makers Fund, Loom Games, Moonton, AppsFlyer и Tripo AI; добавлены оговорки о сопоставимости данных; модель фонда пересчитана с учётом вознаграждения управляющих. В версии 5 добавлены данные Carta о доле инвестиций, которые венчурные фонды держат спустя годы, сопоставление с The Games Fund (раздел 4) и вывод о сроках ликвидности для нового фонда.</p>
+  <p>Не получены: полные отчёты PitchBook, квартальные данные Konvoy после Q2 2025 (на сайте Konvoy последние отчёты — за Q2 2025), названия фондов в рейтингах активности InvestGame за 2025–2026 годы (в открытых PDF они нечитаемы), выручка и оценки большинства компаний из раздела 7, данные PitchBook о долях сегментов за III квартал 2026 года, пересмотренные значения InvestGame за 2021–2022 годы в редакции отчёта за 2024 год (графики в PDF не читаются), подтверждение закрытия сделок Dream Games (ожидалось в III квартале 2025 года) и Moonton, полный объём обязательств по BITKRAFT Fund III, суммы, полученные инвесторами Loom Games. Суммы сделок указаны так, как их раскрыли стороны или трекеры; оценки компаний не проверялись по первичным документам.</p>
+  <p><a href="index.html">← Все обзоры</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const Q=['Q1’24','Q2’24','Q3’24','Q4’24','Q1’25','Q2’25','Q3’25','Q4’25','Q1’26','Q2’26','Q3’26'];
+  const V=[2.4,1.0,0.7,0.7,0.5,0.5,0.7,1.1,0.8,3.1,2.8];
+  const N=[134,141,125,97,123,110,121,105,102,108,137];
+  const dec=v=>v.toFixed(1).replace('.',',');
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+  function draw(fig,vals,o){
+    const plot=fig.querySelector('.plot');
+    const W=plot.clientWidth,H=plot.clientHeight; if(W<80||H<80)return;
+    plot.textContent='';
+    const m={l:34,r:4,t:20,b:22},iw=W-m.l-m.r,ih=H-m.t-m.b,base=m.t+ih;
+    const n=vals.length,slot=iw/n,bw=Math.min(24,slot*0.62);
+    const y=v=>base-(v/o.max)*ih;
+    const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':fig.getAttribute('aria-label')},plot);
+    for(const t of o.ticks){
+      const yy=Math.round(y(t))+0.5;
+      mk('line',{x1:m.l,x2:W-m.r,y1:yy,y2:yy,class:'gl'},svg);
+      const tx=mk('text',{x:m.l-6,y:yy+4,'text-anchor':'end',class:'ax'},svg); tx.textContent=o.tick(t);
+    }
+    const tip=document.createElement('div'); tip.className='tip'; plot.appendChild(tip);
+    vals.forEach((v,i)=>{
+      const g=mk('g',{},svg);
+      const x0=m.l+slot*i+(slot-bw)/2, top=y(v), h=base-top, r=Math.min(4,h,bw/2);
+      mk('path',{class:'bar',d:`M${x0},${base}V${top+r}A${r},${r} 0 0 1 ${x0+r},${top}H${x0+bw-r}A${r},${r} 0 0 1 ${x0+bw},${top+r}V${base}Z`},g);
+      if(o.lab.includes(i)){const t=mk('text',{x:x0+bw/2,y:top-6,'text-anchor':'middle',class:'vl'},g); t.textContent=o.fmt(v);}
+      if(slot>=38||i%2===0){const t=mk('text',{x:x0+bw/2,y:H-6,'text-anchor':'middle',class:'ax'},svg); t.textContent=Q[i];}
+      const hit=mk('rect',{x:m.l+slot*i,y:m.t-12,width:slot,height:ih+12,class:'hit',tabindex:'0','aria-label':`${Q[i]}: ${o.full(v,i)}`},g);
+      const show=()=>{g.classList.add('on');tip.textContent='';const b=document.createElement('b');b.textContent=o.full(v,i);tip.appendChild(b);tip.appendChild(document.createTextNode(Q[i]));tip.style.left=Math.min(Math.max(x0+bw/2,48),W-48)+'px';tip.style.top=(top-8)+'px';tip.style.opacity=1;};
+      const hide=()=>{g.classList.remove('on');tip.style.opacity=0;};
+      hit.addEventListener('pointerenter',show);hit.addEventListener('pointerleave',hide);
+      hit.addEventListener('focus',show);hit.addEventListener('blur',hide);
+    });
+  }
+  const specs=[
+    ['ch-value',V,{max:3.5,ticks:[0,1,2,3],tick:t=>t?('$'+t):'0',fmt:v=>'$'+dec(v),full:v=>'$'+dec(v)+' млрд',lab:[0,4,9,10]}],
+    ['ch-count',N,{max:160,ticks:[0,50,100,150],tick:t=>String(t),fmt:v=>String(v),full:v=>v+' сделок',lab:[1,3,10]}]
+  ];
+  function render(){for(const [id,vals,o] of specs){const f=document.getElementById(id);if(f)draw(f,vals,o);}}
+  function fill(){const tb=document.getElementById('ch-table');if(!tb||tb.rows.length)return;Q.forEach((q,i)=>{const tr=document.createElement('tr');for(const c of [q,dec(V[i]),String(N[i])]){const td=document.createElement('td');td.textContent=c;td.className='num';tr.appendChild(td);}tb.appendChild(tr);});}
+  document.addEventListener('DOMContentLoaded',()=>{fill();render();if('ResizeObserver' in window){let w=0;new ResizeObserver(es=>{const nw=Math.round(es[0].contentRect.width);if(nw!==w){w=nw;render();}}).observe(document.querySelector('.charts'));}});
+})();
+</script>
+</body>
+</html>
